@@ -1,0 +1,9 @@
+.env
+sa-key.json
+*.json.key
+gha-creds-*.json
+.venv/
+__pycache__/
+seed/metas.csv
+checklist.html
+PROJETO.md
