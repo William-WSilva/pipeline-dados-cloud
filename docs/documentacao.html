@@ -47,6 +47,7 @@
   code{font-family:Consolas,monospace;font-size:12.5px;background:#eef3fa;padding:1px 5px;border-radius:4px}
   .pill{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:10px;font-weight:600;white-space:nowrap}
   .ok{background:var(--verde-cl);color:var(--verde)}.nao{background:var(--laranja-cl);color:var(--laranja)}
+  .erro-mais{color:#c62828;font-weight:600}.erro-menos{color:#1a7f37;font-weight:600}
   .note{font-size:13px;color:var(--sub)}
   .destaque{background:var(--azul-cl);border:1px solid var(--azul-borda);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:14.5px}
   .pergunta{font-size:17px;font-weight:600;color:var(--azul-esc)}
@@ -719,20 +720,21 @@ docs/                            diagramas, grafo e esta documentação</code></
   <div class="tabela">
   <table>
     <tr><th>Mês (2026)</th><th class="n">Vendido (US$)</th><th class="n">Dólar médio</th><th class="n">Receita correta (R$)</th><th class="n">Com cotação fixa (R$)</th><th class="n">Erro (R$)</th></tr>
-    <tr><td>jan</td><td class="n">85.798,27</td><td class="n">5,35</td><td class="n">459.296,70</td><td class="n">466.502,35</td><td class="n">+7.205,65</td></tr>
-    <tr><td>fev</td><td class="n">87.253,95</td><td class="n">5,21</td><td class="n">454.127,64</td><td class="n">474.417,18</td><td class="n">+20.289,54</td></tr>
-    <tr><td>mar</td><td class="n">98.923,86</td><td class="n">5,24</td><td class="n">518.350,98</td><td class="n">537.868,81</td><td class="n">+19.517,83</td></tr>
-    <tr><td>abr</td><td class="n">93.704,15</td><td class="n">5,04</td><td class="n">471.904,06</td><td class="n">509.488,20</td><td class="n">+37.584,14</td></tr>
-    <tr><td>mai</td><td class="n">95.370,91</td><td class="n">4,99</td><td class="n">477.532,58</td><td class="n">518.550,71</td><td class="n">+41.018,13</td></tr>
-    <tr><td>jun</td><td class="n">102.931,52</td><td class="n">5,13</td><td class="n">527.873,43</td><td class="n">559.659,26</td><td class="n">+31.785,83</td></tr>
-    <tr><td>jul</td><td class="n">88.780,29</td><td class="n">5,11</td><td class="n">453.831,74</td><td class="n">482.716,19</td><td class="n">+28.884,45</td></tr>
-    <tr><td>ago</td><td class="n">98.524,74</td><td class="n">5,15</td><td class="n">507.795,57</td><td class="n">535.698,72</td><td class="n">+27.903,15</td></tr>
-    <tr><td>set</td><td class="n">88.603,52</td><td class="n">5,14</td><td class="n">455.879,71</td><td class="n">481.755,06</td><td class="n">+25.875,35</td></tr>
-    <tr><td>out</td><td class="n">91.361,66</td><td class="n">5,12</td><td class="n">467.119,06</td><td class="n">496.751,62</td><td class="n">+29.632,56</td></tr>
-    <tr><td>nov</td><td class="n">146.816,92</td><td class="n">5,65</td><td class="n">828.953,96</td><td class="n">798.272,96</td><td class="n">−30.681,00</td></tr>
-    <tr class="total"><td>total</td><td class="n">1.078.069,79</td><td class="n"></td><td class="n">5.622.665,43</td><td class="n">5.861.681,06</td><td class="n">+239.015,63</td></tr>
+    <tr><td>jan</td><td class="n">85.798,27</td><td class="n">5,35</td><td class="n">459.296,70</td><td class="n">466.502,35</td><td class="n"><span class="erro-mais">▲ +7.205,65</span></td></tr>
+    <tr><td>fev</td><td class="n">87.253,95</td><td class="n">5,21</td><td class="n">454.127,64</td><td class="n">474.417,18</td><td class="n"><span class="erro-mais">▲ +20.289,54</span></td></tr>
+    <tr><td>mar</td><td class="n">98.923,86</td><td class="n">5,24</td><td class="n">518.350,98</td><td class="n">537.868,81</td><td class="n"><span class="erro-mais">▲ +19.517,83</span></td></tr>
+    <tr><td>abr</td><td class="n">93.704,15</td><td class="n">5,04</td><td class="n">471.904,06</td><td class="n">509.488,20</td><td class="n"><span class="erro-mais">▲ +37.584,14</span></td></tr>
+    <tr><td>mai</td><td class="n">95.370,91</td><td class="n">4,99</td><td class="n">477.532,58</td><td class="n">518.550,71</td><td class="n"><span class="erro-mais">▲ +41.018,13</span></td></tr>
+    <tr><td>jun</td><td class="n">102.931,52</td><td class="n">5,13</td><td class="n">527.873,43</td><td class="n">559.659,26</td><td class="n"><span class="erro-mais">▲ +31.785,83</span></td></tr>
+    <tr><td>jul</td><td class="n">88.780,29</td><td class="n">5,11</td><td class="n">453.831,74</td><td class="n">482.716,19</td><td class="n"><span class="erro-mais">▲ +28.884,45</span></td></tr>
+    <tr><td>ago</td><td class="n">98.524,74</td><td class="n">5,15</td><td class="n">507.795,57</td><td class="n">535.698,72</td><td class="n"><span class="erro-mais">▲ +27.903,15</span></td></tr>
+    <tr><td>set</td><td class="n">88.603,52</td><td class="n">5,14</td><td class="n">455.879,71</td><td class="n">481.755,06</td><td class="n"><span class="erro-mais">▲ +25.875,35</span></td></tr>
+    <tr><td>out</td><td class="n">91.361,66</td><td class="n">5,12</td><td class="n">467.119,06</td><td class="n">496.751,62</td><td class="n"><span class="erro-mais">▲ +29.632,56</span></td></tr>
+    <tr><td>nov</td><td class="n">146.816,92</td><td class="n">5,65</td><td class="n">828.953,96</td><td class="n">798.272,96</td><td class="n"><span class="erro-menos">▼ −30.681,00</span></td></tr>
+    <tr class="total"><td>total</td><td class="n">1.078.069,79</td><td class="n"></td><td class="n">5.622.665,43</td><td class="n">5.861.681,06</td><td class="n"><span class="erro-mais">▲ +239.015,63</span></td></tr>
   </table>
   </div>
+  <p class="note"><span class="erro-mais">▲ vermelho</span>: a cotação fixa infla a receita (meta pode parecer batida sem ter sido) · <span class="erro-menos">▼ verde</span>: a cotação fixa subestima a receita.</p>
   <p>De fevereiro a outubro, o dólar ficou abaixo de R$ 5,44 e a cotação fixa <b>infla</b> a receita. Em novembro, o dólar subiu e o erro se inverte: a receita fica <b>R$ 30,7 mil abaixo</b> do real.</p>
 
   <h3>O erro muda a resposta</h3>
