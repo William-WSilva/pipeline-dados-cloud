@@ -20,7 +20,7 @@ jobs:
   extract_api:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
         with: { credentials_json: "${{ secrets.GCP_SA_KEY }}" }
       - run: python src/extract_api.py
@@ -28,7 +28,7 @@ jobs:
   extract_sql:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
         with: { credentials_json: "${{ secrets.GCP_SA_KEY }}" }
       - run: python src/extract_sql.py
@@ -36,7 +36,7 @@ jobs:
   extract_sheets:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
         with: { credentials_json: "${{ secrets.GCP_SA_KEY }}" }
       - run: python src/extract_sheets.py
@@ -45,7 +45,7 @@ jobs:
     needs: [extract_api, extract_sql, extract_sheets]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
         with: { credentials_json: "${{ secrets.GCP_SA_KEY }}" }
       - run: python src/run_sql.py sql/01_bronze.sql
@@ -54,7 +54,7 @@ jobs:
     needs: bronze
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
         with: { credentials_json: "${{ secrets.GCP_SA_KEY }}" }
       - run: python src/run_sql.py sql/02_silver.sql
@@ -63,7 +63,7 @@ jobs:
     needs: silver
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
         with: { credentials_json: "${{ secrets.GCP_SA_KEY }}" }
       - run: python src/run_sql.py sql/03_gold.sql

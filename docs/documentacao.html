@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline de Dados Cloud</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1f2328; --muted: #59636e; --line: #d8dee4;
+    --accent: #2b6cb0; --accent-soft: #e8f1fb; --ok: #1a7f37; --ok-soft: #dafbe1; --bad: #b35900; --bad-soft: #fff1e0;
+    --code: #eff1f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1216; --card: #171b21; --text: #e6e9ed; --muted: #9aa4af; --line: #2d333b;
+      --accent: #6aa8ec; --accent-soft: #1a2737; --ok: #57c27a; --ok-soft: #15301f; --bad: #f0a35a; --bad-soft: #3a2614;
+      --code: #222831;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1216; --card: #171b21; --text: #e6e9ed; --muted: #9aa4af; --line: #2d333b;
+    --accent: #6aa8ec; --accent-soft: #1a2737; --ok: #57c27a; --ok-soft: #15301f; --bad: #f0a35a; --bad-soft: #3a2614;
+    --code: #222831;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 16px 64px; }
+  header { margin-bottom: 32px; }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 6px 0 10px; }
+  h2 { font-size: 22px; margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 18px 0 6px; }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 18px; color: var(--muted); max-width: 760px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--muted); margin-top: 14px; }
+  a { color: var(--accent); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px; margin-bottom: 20px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .kpi b { display: block; font-size: 28px; line-height: 1.1; }
+  .kpi span { font-size: 13.5px; color: var(--muted); }
+  .pergunta { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 6px; margin: 4px 0 14px; }
+  .figura { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+  .figura svg, .figura img { display: block; width: 100%; height: auto; min-width: 640px; }
+  .figura.escura { background: #0d1117; }
+  figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+  .tabela { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  code { font-family: Consolas, Menlo, monospace; font-size: .9em; background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  .tag { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .tag.ok { color: var(--ok); background: var(--ok-soft); }
+  .tag.bad { color: var(--bad); background: var(--bad-soft); }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .nota { font-size: 14px; color: var(--muted); }
+  footer { font-size: 13.5px; color: var(--muted); text-align: center; margin-top: 28px; }
+  @media (max-width: 760px) {
+    h1 { font-size: 27px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .duas { grid-template-columns: 1fr; }
+    section { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="eyebrow">Documentação do projeto · Engenharia de dados</div>
+  <h1>Pipeline de Dados Cloud (GCP)</h1>
+  <p class="lead">Pipeline que busca dados de três fontes diferentes, guarda o dado bruto num data lake e entrega tabelas prontas para análise no BigQuery. Roda inteiro na nuvem, com um clique, pelo GitHub Actions.</p>
+  <div class="meta">
+    <span>Autor: William Silva</span>
+    <span>Dezembro de 2026</span>
+    <span>Código: <a href="https://github.com/William-WSilva/pipeline-dados-cloud">github.com/William-WSilva/pipeline-dados-cloud</a></span>
+  </div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>3</b><span>fontes integradas: API, banco de dados e planilha</span></div>
+  <div class="kpi"><b>4</b><span>camadas: raw, bronze, silver e gold</span></div>
+  <div class="kpi"><b>~1,5 min</b><span>por execução completa na nuvem</span></div>
+  <div class="kpi"><b>22 de 55</b><span>metas mensais batidas (jan a nov/2026)</span></div>
+</div>
+
+<section>
+  <h2>O problema</h2>
+  <div class="pergunta"><strong>Pergunta de negócio:</strong> um e-commerce vende em dólar. Quanto faturou em reais, pela cotação do dia, e bateu a meta mensal de cada categoria?</div>
+  <p>Para responder, é preciso juntar informações que vivem em lugares diferentes: os pedidos ficam no banco de dados da loja, a cotação do dólar vem do Banco Central e as metas são definidas pelo time comercial numa planilha. O pipeline faz essa junção de forma automática e repetível.</p>
+  <p class="nota">Pedidos, clientes e metas são fictícios, gerados com semente fixa para o resultado ser reproduzível. A cotação do dólar é real, da API do Banco Central.</p>
+</section>
+
+<section>
+  <h2>Arquitetura</h2>
+  <figure style="margin:0">
+    <div class="figura"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Arquitetura do pipeline de dados</title>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <style>
+      .rotulo { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606a; }
+      .tit { font-size: 15px; font-weight: 600; fill: #1f2328; }
+      .sub { font-size: 12.5px; fill: #57606a; }
+      .mono { font-size: 12.5px; font-family: Consolas, Menlo, monospace; fill: #1f2328; }
+      .monosub { font-size: 11.5px; font-family: Consolas, Menlo, monospace; fill: #57606a; }
+      .lig { stroke: #57606a; stroke-width: 1.6; fill: none; marker-end: url(#seta); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="520" fill="#ffffff"/>
+
+  <!-- Rótulos das colunas -->
+  <text class="rotulo" x="20" y="38">FONTES</text>
+  <text class="rotulo" x="290" y="38">INGESTÃO · PYTHON</text>
+  <text class="rotulo" x="540" y="38">DATA LAKE · CLOUD STORAGE</text>
+  <text class="rotulo" x="830" y="38">BIGQUERY · CAMADAS MEDALHÃO</text>
+
+  <!-- Fontes -->
+  <g>
+    <rect x="20" y="56" width="210" height="84" rx="8" fill="#eef3fc" stroke="#4a6fd1" stroke-width="1.4"/>
+    <text class="tit" x="36" y="88">API Banco Central</text>
+    <text class="sub" x="36" y="110">PTAX do dólar (diária)</text>
+    <text class="sub" x="36" y="128">REST · JSON</text>
+
+    <rect x="20" y="166" width="210" height="84" rx="8" fill="#eef3fc" stroke="#4a6fd1" stroke-width="1.4"/>
+    <text class="tit" x="36" y="198">Cloud SQL (Postgres)</text>
+    <text class="sub" x="36" y="220">clientes e pedidos em USD</text>
+    <text class="sub" x="36" y="238">banco transacional</text>
+
+    <rect x="20" y="276" width="210" height="84" rx="8" fill="#eef3fc" stroke="#4a6fd1" stroke-width="1.4"/>
+    <text class="tit" x="36" y="308">Google Sheets</text>
+    <text class="sub" x="36" y="330">metas mensais em BRL</text>
+    <text class="sub" x="36" y="348">por categoria</text>
+  </g>
+
+  <!-- Ingestão -->
+  <g>
+    <rect x="290" y="72" width="190" height="52" rx="8" fill="#eaf6ee" stroke="#2f9e5a" stroke-width="1.4"/>
+    <text class="mono" x="306" y="103">extract_api.py</text>
+    <rect x="290" y="182" width="190" height="52" rx="8" fill="#eaf6ee" stroke="#2f9e5a" stroke-width="1.4"/>
+    <text class="mono" x="306" y="213">extract_sql.py</text>
+    <rect x="290" y="292" width="190" height="52" rx="8" fill="#eaf6ee" stroke="#2f9e5a" stroke-width="1.4"/>
+    <text class="mono" x="306" y="323">extract_sheets.py</text>
+  </g>
+  <path class="lig" d="M230,98 L288,98"/>
+  <path class="lig" d="M230,208 L288,208"/>
+  <path class="lig" d="M230,318 L288,318"/>
+
+  <!-- Data lake -->
+  <g>
+    <rect x="540" y="56" width="230" height="304" rx="8" fill="#e8f2fb" stroke="#2b7bc0" stroke-width="1.4"/>
+    <text class="tit" x="556" y="86">Camada raw</text>
+    <text class="sub" x="556" y="106">dado como veio, em NDJSON</text>
+    <text class="mono" x="556" y="144">raw/</text>
+    <text class="mono" x="572" y="168">api_ptax/</text>
+    <text class="mono" x="572" y="192">sql_clientes/</text>
+    <text class="mono" x="572" y="216">sql_pedidos/</text>
+    <text class="mono" x="572" y="240">sheets_metas/</text>
+    <line x1="556" y1="266" x2="754" y2="266" stroke="#b6d2ec"/>
+    <text class="sub" x="556" y="290">uma pasta por dia de carga:</text>
+    <text class="monosub" x="556" y="312">data_carga=AAAA-MM-DD/</text>
+    <text class="monosub" x="572" y="332">dados.json</text>
+  </g>
+  <path class="lig" d="M480,98 L538,98"/>
+  <path class="lig" d="M480,208 L538,208"/>
+  <path class="lig" d="M480,318 L538,318"/>
+
+  <!-- BigQuery -->
+  <g>
+    <rect x="830" y="56" width="350" height="84" rx="8" fill="#f8ebdd" stroke="#b8732e" stroke-width="1.4"/>
+    <text class="tit" x="846" y="86">Bronze</text>
+    <text class="sub" x="846" y="108">tabelas externas lendo o GCS, sem transformar</text>
+    <text class="sub" x="846" y="126">pasta data_carga vira coluna (partição Hive)</text>
+
+    <rect x="830" y="166" width="350" height="84" rx="8" fill="#eef0f3" stroke="#7d8794" stroke-width="1.4"/>
+    <text class="tit" x="846" y="196">Silver</text>
+    <text class="sub" x="846" y="218">tipagem, padronização, deduplicação</text>
+    <text class="sub" x="846" y="236">calendário de câmbio (fim de semana herda)</text>
+
+    <rect x="830" y="276" width="350" height="84" rx="8" fill="#fbf2d2" stroke="#c49b14" stroke-width="1.4"/>
+    <text class="tit" x="846" y="306">Gold</text>
+    <text class="mono" x="846" y="328">vendas_diarias</text>
+    <text class="mono" x="846" y="348">meta_vs_realizado</text>
+  </g>
+  <path class="lig" d="M770,98 L828,98"/>
+  <path class="lig" d="M1005,140 L1005,164"/>
+  <path class="lig" d="M1005,250 L1005,274"/>
+
+  <!-- Orquestração -->
+  <g>
+    <rect x="20" y="404" width="1160" height="96" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text class="rotulo" x="36" y="430">ORQUESTRAÇÃO · GITHUB ACTIONS</text>
+    <text class="sub" x="36" y="456">6 jobs com dependência: os 3 extratores rodam em paralelo; bronze, silver e gold rodam em sequência depois deles.</text>
+    <text class="sub" x="36" y="478">Disparo manual (Run workflow). Credenciais em GitHub Secrets; a service account tem só as permissões necessárias.</text>
+  </g>
+  <path d="M385,382 L385,402 M655,382 L655,402 M1005,382 L1005,402" stroke="#8c959f" stroke-width="1.2" stroke-dasharray="3 3"/>
+</svg>
+</div>
+    <figcaption>Fluxo da esquerda para a direita: extração em Python, dado bruto no Cloud Storage e modelagem em camadas no BigQuery.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Fontes de dados</h2>
+  <div class="tabela">
+  <table>
+    <thead><tr><th>Fonte</th><th>O que traz</th><th>Como o pipeline acessa</th></tr></thead>
+    <tbody>
+      <tr><td>API do Banco Central (SGS)</td><td>Cotação PTAX de venda do dólar, por dia útil</td><td>Requisição HTTP, com 3 tentativas em caso de falha</td></tr>
+      <tr><td>Cloud SQL (PostgreSQL)</td><td>Clientes e pedidos da loja, com valor em dólar e status (pago, cancelado, devolvido)</td><td>Cloud SQL Python Connector, autenticado pela service account (sem liberar IP público)</td></tr>
+      <tr><td>Google Sheets</td><td>Meta mensal de receita em reais, por categoria</td><td>API do Google Sheets, com a service account como editora da planilha</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Camadas e volumes</h2>
+  <p>A modelagem segue o padrão medalhão: cada camada tem uma responsabilidade, e um problema pode ser rastreado até a origem.</p>
+  <div class="tabela">
+  <table>
+    <thead><tr><th>Camada</th><th>Responsabilidade</th><th>Tabelas</th><th style="text-align:right">Linhas</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Raw</strong><br><span class="nota">Cloud Storage</span></td><td>Cópia fiel do que a fonte entregou, em arquivos JSON, separada por dia de carga. Permite reprocessar sem consultar a fonte de novo.</td><td><code>raw/&lt;fonte&gt;/data_carga=AAAA-MM-DD/</code></td><td class="n">—</td></tr>
+      <tr><td><strong>Bronze</strong><br><span class="nota">BigQuery</span></td><td>Tabelas externas que leem os arquivos do data lake direto, sem transformar. Acumula todas as cargas.</td><td><code>api_ptax</code>, <code>sql_clientes</code>, <code>sql_pedidos</code>, <code>sheets_metas</code></td><td class="n">11.712</td></tr>
+      <tr><td rowspan="4"><strong>Silver</strong><br><span class="nota">BigQuery</span></td><td rowspan="4">Dado limpo e confiável: tipos corretos, textos padronizados, sem duplicidade.</td><td><code>pedidos</code></td><td class="n">5.261</td></tr>
+      <tr><td><code>clientes</code></td><td class="n">300</td></tr>
+      <tr><td><code>cotacao_dolar</code></td><td class="n">353</td></tr>
+      <tr><td><code>metas</code></td><td class="n">55</td></tr>
+      <tr><td rowspan="2"><strong>Gold</strong><br><span class="nota">BigQuery</span></td><td rowspan="2">Regras de negócio aplicadas, pronto para relatório.</td><td><code>vendas_diarias</code>: receita em USD e BRL por dia, categoria e país</td><td class="n">3.588</td></tr>
+      <tr><td><code>meta_vs_realizado</code>: meta, realizado e % de atingimento por mês e categoria</td><td class="n">55</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Regras de qualidade de dados</h2>
+  <div class="duas">
+    <div>
+      <h3>Padronização e limpeza</h3>
+      <ul>
+        <li>Categorias digitadas de formas diferentes (<code> eletrônicos</code>, <code>ELETRÔNICOS </code>) viram um único valor (<code>Eletrônicos</code>).</li>
+        <li>Pedidos sem data ou com valor zero/negativo são descartados.</li>
+        <li>Se o mesmo registro chega em mais de uma carga, vale a mais recente.</li>
+        <li>Só pedidos com status <em>pago</em> entram na receita.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Câmbio</h3>
+      <ul>
+        <li>O Banco Central não publica cotação em fim de semana e feriado. O pipeline monta um calendário completo e esses dias herdam a cotação do último dia útil (113 dias no período).</li>
+        <li>As datas da API vêm como texto <code>dd/mm/aaaa</code> e são convertidas explicitamente, para não haver troca de dia e mês.</li>
+        <li>Metas: vale sempre a versão mais recente da planilha; uma meta apagada lá deixa de existir aqui.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Orquestração</h2>
+  <p>Cada etapa é um job no GitHub Actions. Os três extratores rodam em paralelo; bronze, silver e gold só começam quando a etapa anterior termina com sucesso. Se uma etapa falha, as seguintes não rodam e o erro fica registrado na execução.</p>
+  <figure style="margin:0">
+    <div class="figura escura"><img alt="Grafo de execução do pipeline no GitHub Actions, com os 6 jobs concluídos com sucesso" src="data:image/png;base64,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+ruSk5M1bNhQ/epXv9Jf/vIXSTqvBy5efIeuueYaZWVl6e2339agQYM1efIk3XnnMq1c+eem7cbHx2vHjp365pt9uu66azV16lTt35+qdevW6bPPPpMkjRo1SrNnz9K3336rzZtTtGjRbZo+fbrS09OVkpKiX/7yl5o9e7by8/OVkrKlw8cEdFZgYKCOZh694DIX0y/pd87R7+bOnaNJkxKVnn5In332qa666ioZjRdeb+/evbriiis0YsQIvfPOepnNZsXGxqqgoEBff71Xd965TOPGjdNXX32ltLQ0LViwQAsW3KQTJ040baN///565531+uCDD9qtEegubfU7f39/1dTUqLq6mn73Ez2p3w0bNky3375IHh4e+uSTT2SxlGrWrJny8PBoWmbRots6dC13bvlFSkiYoMzMTH355WZNnJigkSNHEgahR/Hz81NsbKxi74lt8fgMR3wf7k36XIhZcvisfCI95eFff+gnU+obdr/JgQqb0vmmnZg4UWazWRs3btRHH30sSYqLi1N0dJSGDBmiDRs2KD4+TgkJCRo1apQKCgr0/vsbZLFYdOrUKdntdtXW1rYYvWi327V9+3ZlZGRIktLT05Went70eVRUlObOnSuzOViTJiUqJCREW7du1YsvviRJSklJkRom0Wht+61p/MVfkr7+eq9GjBipfv1CFBR07pxkZR3Xf//3/8hms+nMmTO6++7fKC4urt1zhL5twIABUsOv8o2vKyoq9MLzLzi4MvxUV/fLRoWFhXruued1+vRpZWcf17/927/p8sujFRZW/+D95j0wLCxM48aNU0lJif72t5d17Ngxff75F3J3d1di4kRdccUVqq6uv83p2LEsrVq1SjabTbGxsRo1aqRiYmK0adMm5ebmKiYmRomJE1VUVKT16/+pkJAQjRs3TqdPn9bLL7+i06dPy2AwNIx0GkOIiS4zdOhQeXt768cff7zgcvTLrtNd/U6SCgoK9fTTz8jDw+OCEyAeOnRYp08XqF+/foqNHajIyEgFBwdr795vZDabNXToUGVkZOqvf31RNptNISEhmj9/vkaNGqkzZ0okSceOHSPAhFNpq995enpq0uRJSjuYpqqqKg0dOpR+10W6ut+NGjVS/v7++vzzz5sGt9TV1enmm/9Fkjp1Lde4fFzcYBUXF+uVV1bp2LFj2rt3r1asWKHg4KA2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"></div>
+    <figcaption>Execução real no GitHub Actions em 01/12/2026: os 6 jobs concluídos, com duração de 15 a 22 segundos cada.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Exemplo de resultado: novembro de 2026</h2>
+  <div class="tabela">
+  <table>
+    <thead><tr><th>Categoria</th><th style="text-align:right">Meta (R$)</th><th style="text-align:right">Realizado (R$)</th><th style="text-align:right">Atingimento</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Eletrônicos</td><td class="n">388.000,00</td><td class="n">440.600,75</td><td class="n">113,6%</td><td><span class="tag ok">bateu</span></td></tr>
+      <tr><td>Esporte</td><td class="n">109.000,00</td><td class="n">129.259,07</td><td class="n">118,6%</td><td><span class="tag ok">bateu</span></td></tr>
+      <tr><td>Casa</td><td class="n">165.000,00</td><td class="n">155.146,91</td><td class="n">94,0%</td><td><span class="tag bad">não bateu</span></td></tr>
+      <tr><td>Moda</td><td class="n">100.000,00</td><td class="n">92.915,73</td><td class="n">92,9%</td><td><span class="tag bad">não bateu</span></td></tr>
+      <tr><td>Livros</td><td class="n">12.000,00</td><td class="n">11.031,50</td><td class="n">91,9%</td><td><span class="tag bad">não bateu</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="nota" style="margin-top:12px">No período completo (jan a nov/2026), a receita paga foi de US$ 1.078.069,79, ou R$ 5.622.665,43 convertidos pela PTAX de cada dia.</p>
+</section>
+
+<section>
+  <h2>Segurança e custo</h2>
+  <div class="duas">
+    <div>
+      <h3>Segurança</h3>
+      <ul>
+        <li>Uma service account dedicada, com só as permissões necessárias: gravar no Storage, criar tabelas e rodar consultas no BigQuery e conectar no Cloud SQL.</li>
+        <li>Senha do banco e chave da service account ficam em GitHub Secrets, nunca no código.</li>
+        <li>O banco não tem IP liberado: a conexão passa pelo conector oficial do Cloud SQL.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Custo</h3>
+      <ul>
+        <li>Storage e BigQuery: o volume fica dentro da camada gratuita do Google Cloud.</li>
+        <li>GitHub Actions: gratuito para repositório público.</li>
+        <li>Cloud SQL: é o único item que cobra por hora ligado. Fica desligado e só é ligado para demonstração.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Como demonstrar</h2>
+  <ol>
+    <li>Ligar a instância do Cloud SQL (leva cerca de 1 a 2 minutos).</li>
+    <li>No GitHub, abrir <strong>Actions → pipeline-vendas → Run workflow</strong>.</li>
+    <li>Acompanhar o grafo: os jobs ficam verdes conforme terminam (cerca de 1,5 minuto no total).</li>
+    <li>Consultar as tabelas <code>gold</code> no BigQuery.</li>
+    <li>Desligar a instância do Cloud SQL.</li>
+  </ol>
+  <p class="nota">O agendamento diário já está escrito no workflow, comentado. Em produção, basta ativá-lo.</p>
+</section>
+
+<section>
+  <h2>Próximos passos para produção</h2>
+  <div class="tabela">
+  <table>
+    <thead><tr><th>Hoje (simplificado)</th><th>Em produção</th></tr></thead>
+    <tbody>
+      <tr><td>Chave JSON da service account no GitHub Secrets</td><td>Workload Identity Federation, sem chave armazenada</td></tr>
+      <tr><td>Carga completa a cada execução</td><td>Carga incremental pela data de atualização do registro</td></tr>
+      <tr><td>Disparo manual</td><td>Agendamento diário (já preparado no workflow)</td></tr>
+      <tr><td>GitHub Actions como orquestrador</td><td>Cloud Composer (Airflow) ou Cloud Workflows, se o número de dependências crescer</td></tr>
+      <tr><td>Consulta direta no BigQuery</td><td>Painel no Power BI ou Looker Studio sobre a camada gold</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<footer>Stack: Google Cloud (Cloud SQL, Cloud Storage, BigQuery, IAM) · Python · SQL · Google Sheets API · GitHub Actions</footer>
+
+</main>
+</body>
+</html>

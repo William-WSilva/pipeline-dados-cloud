@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Arquitetura do pipeline de dados</title>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <style>
+      .rotulo { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606a; }
+      .tit { font-size: 15px; font-weight: 600; fill: #1f2328; }
+      .sub { font-size: 12.5px; fill: #57606a; }
+      .mono { font-size: 12.5px; font-family: Consolas, Menlo, monospace; fill: #1f2328; }
+      .monosub { font-size: 11.5px; font-family: Consolas, Menlo, monospace; fill: #57606a; }
+      .lig { stroke: #57606a; stroke-width: 1.6; fill: none; marker-end: url(#seta); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="520" fill="#ffffff"/>
+
+  <!-- Rótulos das colunas -->
+  <text class="rotulo" x="20" y="38">FONTES</text>
+  <text class="rotulo" x="290" y="38">INGESTÃO · PYTHON</text>
+  <text class="rotulo" x="540" y="38">DATA LAKE · CLOUD STORAGE</text>
+  <text class="rotulo" x="830" y="38">BIGQUERY · CAMADAS MEDALHÃO</text>
+
+  <!-- Fontes -->
+  <g>
+    <rect x="20" y="56" width="210" height="84" rx="8" fill="#eef3fc" stroke="#4a6fd1" stroke-width="1.4"/>
+    <text class="tit" x="36" y="88">API Banco Central</text>
+    <text class="sub" x="36" y="110">PTAX do dólar (diária)</text>
+    <text class="sub" x="36" y="128">REST · JSON</text>
+
+    <rect x="20" y="166" width="210" height="84" rx="8" fill="#eef3fc" stroke="#4a6fd1" stroke-width="1.4"/>
+    <text class="tit" x="36" y="198">Cloud SQL (Postgres)</text>
+    <text class="sub" x="36" y="220">clientes e pedidos em USD</text>
+    <text class="sub" x="36" y="238">banco transacional</text>
+
+    <rect x="20" y="276" width="210" height="84" rx="8" fill="#eef3fc" stroke="#4a6fd1" stroke-width="1.4"/>
+    <text class="tit" x="36" y="308">Google Sheets</text>
+    <text class="sub" x="36" y="330">metas mensais em BRL</text>
+    <text class="sub" x="36" y="348">por categoria</text>
+  </g>
+
+  <!-- Ingestão -->
+  <g>
+    <rect x="290" y="72" width="190" height="52" rx="8" fill="#eaf6ee" stroke="#2f9e5a" stroke-width="1.4"/>
+    <text class="mono" x="306" y="103">extract_api.py</text>
+    <rect x="290" y="182" width="190" height="52" rx="8" fill="#eaf6ee" stroke="#2f9e5a" stroke-width="1.4"/>
+    <text class="mono" x="306" y="213">extract_sql.py</text>
+    <rect x="290" y="292" width="190" height="52" rx="8" fill="#eaf6ee" stroke="#2f9e5a" stroke-width="1.4"/>
+    <text class="mono" x="306" y="323">extract_sheets.py</text>
+  </g>
+  <path class="lig" d="M230,98 L288,98"/>
+  <path class="lig" d="M230,208 L288,208"/>
+  <path class="lig" d="M230,318 L288,318"/>
+
+  <!-- Data lake -->
+  <g>
+    <rect x="540" y="56" width="230" height="304" rx="8" fill="#e8f2fb" stroke="#2b7bc0" stroke-width="1.4"/>
+    <text class="tit" x="556" y="86">Camada raw</text>
+    <text class="sub" x="556" y="106">dado como veio, em NDJSON</text>
+    <text class="mono" x="556" y="144">raw/</text>
+    <text class="mono" x="572" y="168">api_ptax/</text>
+    <text class="mono" x="572" y="192">sql_clientes/</text>
+    <text class="mono" x="572" y="216">sql_pedidos/</text>
+    <text class="mono" x="572" y="240">sheets_metas/</text>
+    <line x1="556" y1="266" x2="754" y2="266" stroke="#b6d2ec"/>
+    <text class="sub" x="556" y="290">uma pasta por dia de carga:</text>
+    <text class="monosub" x="556" y="312">data_carga=AAAA-MM-DD/</text>
+    <text class="monosub" x="572" y="332">dados.json</text>
+  </g>
+  <path class="lig" d="M480,98 L538,98"/>
+  <path class="lig" d="M480,208 L538,208"/>
+  <path class="lig" d="M480,318 L538,318"/>
+
+  <!-- BigQuery -->
+  <g>
+    <rect x="830" y="56" width="350" height="84" rx="8" fill="#f8ebdd" stroke="#b8732e" stroke-width="1.4"/>
+    <text class="tit" x="846" y="86">Bronze</text>
+    <text class="sub" x="846" y="108">tabelas externas lendo o GCS, sem transformar</text>
+    <text class="sub" x="846" y="126">pasta data_carga vira coluna (partição Hive)</text>
+
+    <rect x="830" y="166" width="350" height="84" rx="8" fill="#eef0f3" stroke="#7d8794" stroke-width="1.4"/>
+    <text class="tit" x="846" y="196">Silver</text>
+    <text class="sub" x="846" y="218">tipagem, padronização, deduplicação</text>
+    <text class="sub" x="846" y="236">calendário de câmbio (fim de semana herda)</text>
+
+    <rect x="830" y="276" width="350" height="84" rx="8" fill="#fbf2d2" stroke="#c49b14" stroke-width="1.4"/>
+    <text class="tit" x="846" y="306">Gold</text>
+    <text class="mono" x="846" y="328">vendas_diarias</text>
+    <text class="mono" x="846" y="348">meta_vs_realizado</text>
+  </g>
+  <path class="lig" d="M770,98 L828,98"/>
+  <path class="lig" d="M1005,140 L1005,164"/>
+  <path class="lig" d="M1005,250 L1005,274"/>
+
+  <!-- Orquestração -->
+  <g>
+    <rect x="20" y="404" width="1160" height="96" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text class="rotulo" x="36" y="430">ORQUESTRAÇÃO · GITHUB ACTIONS</text>
+    <text class="sub" x="36" y="456">6 jobs com dependência: os 3 extratores rodam em paralelo; bronze, silver e gold rodam em sequência depois deles.</text>
+    <text class="sub" x="36" y="478">Disparo manual (Run workflow). Credenciais em GitHub Secrets; a service account tem só as permissões necessárias.</text>
+  </g>
+  <path d="M385,382 L385,402 M655,382 L655,402 M1005,382 L1005,402" stroke="#8c959f" stroke-width="1.2" stroke-dasharray="3 3"/>
+</svg>
