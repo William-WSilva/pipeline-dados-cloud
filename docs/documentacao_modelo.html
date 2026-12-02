@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline de Dados Cloud — Documentação</title>
+<style>
+  :root{
+    --ink:#16243a;--sub:#5d6b7e;--line:#dfe6ef;--bg:#f4f7fb;--card:#fff;
+    --azul:#1f6feb;--azul-esc:#1d4e89;--azul-cl:#e8f1fd;--azul-borda:#c5d9f3;
+    --verde:#1a7f37;--verde-cl:#e3f5e8;--laranja:#a8560b;--laranja-cl:#fdf0e1;
+    --lateral:250px
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:16px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI",Roboto,Arial,sans-serif}
+  a{color:var(--azul)}
+
+  /* Menu lateral fixo */
+  aside{position:fixed;top:0;left:0;bottom:0;width:var(--lateral);background:#fff;border-right:1px solid var(--line);padding:18px 14px;overflow:hidden;z-index:10}
+  .marca{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--azul);text-transform:uppercase;padding:0 10px}
+  .marca-tit{font-size:15px;font-weight:700;padding:2px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px;line-height:1.3}
+  .grupo{font-size:10.5px;font-weight:700;letter-spacing:.07em;color:var(--sub);text-transform:uppercase;padding:9px 10px 2px}
+  aside nav a{display:block;font-size:13px;color:var(--ink);text-decoration:none;padding:3px 10px;border-radius:6px;border-left:3px solid transparent}
+  aside nav a:hover{background:var(--azul-cl)}
+  aside nav a.ativo{background:var(--azul-cl);color:var(--azul-esc);font-weight:600;border-left-color:var(--azul)}
+  .lateral-rodape{margin-top:16px;padding:12px 10px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub)}
+
+  /* Conteúdo */
+  main{margin-left:var(--lateral);padding:28px 32px 48px}
+  .wrap{max-width:980px;margin:0 auto}
+  header{background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--azul);border-radius:10px;padding:24px 26px 20px}
+  header .marca{padding:0}
+  h1{margin:4px 0 6px;font-size:28px;line-height:1.25}
+  .lead{font-size:16.5px;color:var(--sub);margin:0;max-width:760px}
+  .meta{color:var(--sub);font-size:13px;margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 18px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin:18px 0}
+  h2{margin:0 0 12px;font-size:19px;border-left:4px solid var(--azul);padding-left:10px}
+  h3{font-size:15px;margin:16px 0 6px;color:var(--azul-esc)}
+  p{margin:6px 0}
+  .tabela{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+  th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--azul-cl);font-weight:600;color:var(--azul-esc)}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.total td{font-weight:600;border-top:2px solid var(--azul-borda)}
+  code{font-family:Consolas,monospace;font-size:12.5px;background:#eef3fa;padding:1px 5px;border-radius:4px}
+  .pill{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:10px;font-weight:600;white-space:nowrap}
+  .ok{background:var(--verde-cl);color:var(--verde)}.nao{background:var(--laranja-cl);color:var(--laranja)}
+  .note{font-size:13px;color:var(--sub)}
+  .destaque{background:var(--azul-cl);border:1px solid var(--azul-borda);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:14.5px}
+  .pergunta{font-size:17px;font-weight:600;color:var(--azul-esc)}
+  ol.passos,ul.lst{margin:6px 0;padding-left:22px}
+  ol.passos li,ul.lst li{margin-bottom:4px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 4px}
+  .kpi{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fbfcfe}
+  .kpi b{display:block;font-size:24px;line-height:1.15;color:var(--azul-esc)}
+  .kpi span{font-size:12.5px;color:var(--sub)}
+  .figura{border:1px solid var(--line);border-radius:8px;background:#fff;overflow-x:auto;padding:10px}
+  .figura svg{display:block;width:100%;max-width:860px;height:auto;margin:0 auto;min-width:620px}
+  pre{background:#0f1b2d;color:#e6edf6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:8px 0}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  .figura.grafico svg{max-width:900px;min-width:640px}
+  .figura.escura{background:#0d1117;padding:0}
+  .figura img{display:block;width:100%;height:auto;min-width:640px}
+  figure{margin:0}
+  figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+
+  /* Telas menores: menu vira faixa fina no topo */
+  @media (max-width:1000px){
+    aside{position:sticky;top:0;bottom:auto;width:auto;height:auto;padding:0;border-right:none;border-bottom:1px solid var(--line);overflow:visible}
+    .marca,.marca-tit,.grupo,.lateral-rodape{display:none}
+    aside nav{display:flex;gap:4px;overflow-x:auto;padding:7px 12px;scrollbar-width:thin}
+    aside nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;border-radius:4px;padding:4px 9px;font-size:13px}
+    aside nav a.ativo{border-bottom-color:var(--azul)}
+    main{margin-left:0;padding:16px 16px 40px}
+    html{scroll-padding-top:56px}
+  }
+  @media (max-width:760px){
+    .grid2{grid-template-columns:1fr}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    section{padding:18px 16px}
+    header{padding:20px 16px 16px}
+    h1{font-size:24px}
+  }
+  @media print{
+    aside{display:none}
+    main{margin:0;padding:0}
+    body{background:#fff}
+    section{break-inside:avoid;border:none;padding:8px 0}
+  }
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="marca">Documentação</div>
+  <div class="marca-tit">Pipeline de Dados Cloud</div>
+  <nav>
+    <div class="grupo">Técnico</div>
+    <a href="#visao">1. Visão geral</a>
+    <a href="#arquitetura">2. Arquitetura</a>
+    <a href="#infra">3. Infraestrutura GCP</a>
+    <a href="#ingestao">4. Ingestão</a>
+    <a href="#camadas">5. Data lake e camadas</a>
+    <a href="#qualidade">6. Qualidade de dados</a>
+    <a href="#orquestracao">7. Orquestração</a>
+    <a href="#seguranca">8. Segurança e custo</a>
+    <div class="grupo">Operação</div>
+    <a href="#executar">9. Como executar</a>
+    <a href="#repositorio">10. Repositório</a>
+    <div class="grupo">Negócio</div>
+    <a href="#negocio">11. Câmbio (negócio)</a>
+  </nav>
+</aside>
+
+<main>
+<div class="wrap">
+
+<header>
+  <div class="marca">Engenharia de dados · Google Cloud</div>
+  <h1>Pipeline de Dados Cloud</h1>
+  <p class="lead">Infraestrutura no Google Cloud, ingestão de 3 fontes em Python, data lake no Cloud Storage, modelagem medalhão no BigQuery e orquestração com GitHub Actions.</p>
+  <div class="meta"><span>William Silva</span><span>Atualizada em 01/12/2026</span><span>Código: <a href="https://github.com/William-WSilva/pipeline-dados-cloud">github.com/William-WSilva/pipeline-dados-cloud</a></span></div>
+</header>
+
+<section id="visao">
+  <h2>1. Visão geral</h2>
+  <p>Pipeline de engenharia de dados ponta a ponta no Google Cloud: do banco transacional até tabelas prontas para análise, executado na nuvem pelo GitHub Actions.</p>
+  <h3>O que foi construído</h3>
+  <ul class="lst">
+    <li><b>Infraestrutura cloud:</b> instância Cloud SQL (PostgreSQL), bucket no Cloud Storage, datasets no BigQuery e service account com permissões mínimas.</li>
+    <li><b>Ingestão:</b> 3 fontes de naturezas diferentes (banco relacional, API REST e planilha), extraídas em Python.</li>
+    <li><b>Data lake:</b> dado bruto guardado por dia de carga no Cloud Storage.</li>
+    <li><b>Modelagem:</b> camadas medalhão (bronze, silver e gold) em SQL no BigQuery.</li>
+    <li><b>Orquestração:</b> GitHub Actions com 6 jobs e dependências entre eles, com disparo manual ou agendado.</li>
+    <li><b>Caso de negócio:</b> vendas em dólar convertidas para reais pela cotação do dia e comparadas com a meta mensal.</li>
+  </ul>
+  <h3>Stack</h3>
+  <div class="tabela">
+  <table>
+    <tr><th>Área</th><th>Tecnologias</th></tr>
+    <tr><td><b>Google Cloud</b></td><td>Cloud SQL (PostgreSQL 16) · Cloud Storage · BigQuery · IAM</td></tr>
+    <tr><td><b>Linguagens</b></td><td>Python 3.12 · SQL (BigQuery)</td></tr>
+    <tr><td><b>Orquestração</b></td><td>GitHub Actions (workflow com dependências + action composta de setup)</td></tr>
+    <tr><td><b>Fontes</b></td><td>PostgreSQL · API do Banco Central (SGS) · Google Sheets API</td></tr>
+    <tr><td><b>Bibliotecas</b></td><td><code>google-cloud-storage</code> · <code>google-cloud-bigquery</code> · <code>cloud-sql-python-connector</code> · <code>gspread</code> · <code>requests</code></td></tr>
+  </table>
+  </div>
+</section>
+
+<section id="arquitetura">
+  <h2>2. Arquitetura</h2>
+  <p>No topo, o código e a orquestração (GitHub). No centro, o caminho do dado, de cima para baixo: fontes → ingestão → Cloud Storage → BigQuery. À direita, os jobs do workflow e o que cada um executa.</p>
+  <figure>
+    <div class="figura">{{SVG}}</div>
+  </figure>
+</section>
+
+<section id="infra">
+  <h2>3. Infraestrutura no Google Cloud</h2>
+  <div class="tabela">
+  <table>
+    <tr><th>Serviço</th><th>Recurso</th><th>Configuração</th><th>Papel no pipeline</th></tr>
+    <tr><td><b>Cloud SQL</b></td><td>instância <code>vendas-pg</code>, banco <code>vendas</code></td><td>PostgreSQL 16, <code>db-f1-micro</code>, us-central1</td><td>Fonte transacional: clientes e pedidos da loja</td></tr>
+    <tr><td><b>Cloud Storage</b></td><td>bucket <code>&lt;projeto&gt;-lake</code></td><td>região US</td><td>Data lake: camada raw, dado bruto por dia de carga</td></tr>
+    <tr><td><b>BigQuery</b></td><td>datasets <code>bronze</code>, <code>silver</code>, <code>gold</code></td><td>região US</td><td>Data warehouse com as camadas medalhão</td></tr>
+    <tr><td><b>IAM</b></td><td>service account <code>sa-pipeline</code></td><td>4 papéis (abaixo)</td><td>Identidade única usada pelo pipeline</td></tr>
+  </table>
+  </div>
+  <h3>Papéis da service account (só o necessário)</h3>
+  <div class="tabela">
+  <table>
+    <tr><th>Papel</th><th>Para quê</th></tr>
+    <tr><td><code>roles/storage.objectAdmin</code></td><td>Gravar e ler arquivos no bucket</td></tr>
+    <tr><td><code>roles/bigquery.dataEditor</code></td><td>Criar e substituir tabelas nos datasets</td></tr>
+    <tr><td><code>roles/bigquery.jobUser</code></td><td>Executar consultas</td></tr>
+    <tr><td><code>roles/cloudsql.client</code></td><td>Conectar na instância pelo Cloud SQL Connector</td></tr>
+  </table>
+  </div>
+  <p class="note">A planilha de metas é compartilhada com o e-mail da service account, que lê pela Sheets API. Ou seja, uma única identidade acessa as três fontes e os destinos.</p>
+</section>
+
+<section id="ingestao">
+  <h2>4. Ingestão (Python)</h2>
+  <div class="tabela">
+  <table>
+    <tr><th>Script</th><th>Fonte</th><th>Como conecta</th></tr>
+    <tr><td><code>extract_api.py</code></td><td>API SGS do Banco Central: cotação PTAX do dólar</td><td><code>requests</code>, com 3 tentativas em caso de falha</td></tr>
+    <tr><td><code>extract_sql.py</code></td><td>Cloud SQL: tabelas <code>clientes</code> e <code>pedidos</code></td><td>Cloud SQL Python Connector (<code>pg8000</code>), autenticado pela service account, sem liberar IP</td></tr>
+    <tr><td><code>extract_sheets.py</code></td><td>Google Sheets: metas mensais por categoria</td><td><code>gspread</code> com a chave da service account</td></tr>
+  </table>
+  </div>
+  <p>Os três gravam no bucket no mesmo formato, pela função comum <code>salvar_ndjson</code>:</p>
+  <pre><code>gs://&lt;bucket&gt;/raw/&lt;fonte&gt;/data_carga=AAAA-MM-DD/dados.json   (NDJSON)</code></pre>
+  <p class="note">Uma pasta por dia de carga guarda o histórico e permite reprocessar as camadas sem consultar a fonte de novo. Se uma extração vier vazia, o script falha de propósito, para não seguir com dado incompleto.</p>
+</section>
+
+<section id="camadas">
+  <h2>5. Data lake e camadas medalhão</h2>
+  <div class="tabela">
+  <table>
+    <tr><th>Camada</th><th>Onde</th><th>O que faz</th><th>Tabelas</th><th class="n">Linhas</th></tr>
+    <tr><td><b>Raw</b></td><td>Cloud Storage</td><td>Cópia fiel do que a fonte entregou</td><td><code>raw/&lt;fonte&gt;/data_carga=…/</code></td><td class="n">—</td></tr>
+    <tr><td><b>Bronze</b></td><td>BigQuery<br><code>01_bronze.sql</code></td><td>Tabelas externas lendo o bucket, sem transformar; a pasta <code>data_carga</code> vira coluna (partição Hive)</td><td><code>api_ptax</code>, <code>sql_clientes</code>, <code>sql_pedidos</code>, <code>sheets_metas</code></td><td class="n">11.712</td></tr>
+    <tr><td rowspan="4"><b>Silver</b></td><td rowspan="4">BigQuery<br><code>02_silver.sql</code></td><td rowspan="4">Tipagem, padronização, deduplicação e regras de qualidade</td><td><code>pedidos</code></td><td class="n">5.261</td></tr>
+    <tr><td><code>clientes</code></td><td class="n">300</td></tr>
+    <tr><td><code>cotacao_dolar</code> (um valor por dia)</td><td class="n">353</td></tr>
+    <tr><td><code>metas</code></td><td class="n">55</td></tr>
+    <tr><td rowspan="2"><b>Gold</b></td><td rowspan="2">BigQuery<br><code>03_gold.sql</code></td><td rowspan="2">Regras de negócio, pronto para análise</td><td><code>vendas_diarias</code>: receita em US$ e R$ por dia, categoria e país</td><td class="n">3.588</td></tr>
+    <tr><td><code>meta_vs_realizado</code>: meta, realizado e % por mês e categoria</td><td class="n">55</td></tr>
+  </table>
+  </div>
+  <p class="note"><code>run_sql.py</code> executa cada arquivo <code>.sql</code> no BigQuery, trocando <code>__PROJECT__</code> e <code>__BUCKET__</code> pelos valores do ambiente. As tabelas são recriadas a cada execução (<code>CREATE OR REPLACE</code>), então rodar de novo não duplica dados.</p>
+</section>
+
+<section id="qualidade">
+  <h2>6. Regras de qualidade de dados</h2>
+  <div class="grid2">
+    <div>
+      <h3>Pedidos, clientes e metas</h3>
+      <ul class="lst">
+        <li>Categorias com espaço ou caixa diferente (<code> eletrônicos</code>, <code>ELETRÔNICOS </code>) viram um valor só (<code>Eletrônicos</code>).</li>
+        <li>Pedidos sem data ou com valor zero ou negativo são descartados.</li>
+        <li>Mesmo registro em mais de uma carga: vale a mais recente (<code>QUALIFY ROW_NUMBER()</code>).</li>
+        <li>Só pedidos com status <i>pago</i> entram na receita.</li>
+        <li>Metas: vale a carga mais recente da planilha.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Câmbio</h3>
+      <ul class="lst">
+        <li>Calendário completo gerado no SQL; fim de semana e feriado herdam a cotação do último dia útil (<code>LAST_VALUE … IGNORE NULLS</code>).</li>
+        <li>A bronze da API tem schema explícito em texto: a detecção automática lia <code>dd/mm/aaaa</code> como data e podia trocar dia e mês. A conversão é feita na silver, com formato explícito.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="orquestracao">
+  <h2>7. Orquestração (GitHub Actions)</h2>
+  <p>O workflow <code>.github/workflows/pipeline.yml</code> tem 6 jobs. Cada job roda numa máquina Linux nova, baixa o código do repositório, autentica no Google Cloud com a chave guardada em GitHub Secrets (action composta <code>.github/actions/setup</code>) e executa uma etapa.</p>
+  <h3>Como alguns rodam em paralelo e outros esperam</h3>
+  <p>Pela chave <code>needs</code> de cada job:</p>
+  <pre><code>extract_api:      # sem "needs": começa assim que o workflow é disparado
+extract_sql:      # idem, em paralelo com os outros dois
+extract_sheets:   # idem
+bronze:
+  needs: [extract_api, extract_sql, extract_sheets]   # espera os 3 terminarem com sucesso
+silver:
+  needs: bronze
+gold:
+  needs: silver</code></pre>
+  <ul class="lst">
+    <li>Os 3 extratores não dependem um do outro, então começam juntos, cada um na sua máquina.</li>
+    <li>O <code>bronze</code> só começa quando os 3 terminam. Se algum falhar, o <code>bronze</code> e os seguintes não rodam e o erro fica registrado.</li>
+    <li><code>silver</code> e <code>gold</code> seguem em fila, cada um esperando o anterior.</li>
+  </ul>
+  <figure>
+    <div class="figura escura"><img alt="Grafo de execução do pipeline no GitHub Actions: os 3 extratores em paralelo, seguidos de bronze, silver e gold" src="data:image/png;base64,{{GRAFO}}"></div>
+    <figcaption>Execução real em 01/12/2026: os 3 extratores no mesmo bloco (paralelo) e as camadas em sequência.</figcaption>
+  </figure>
+  <div class="grid2">
+    <div>
+      <h3>Gatilhos</h3>
+      <ul class="lst">
+        <li><b>Manual:</b> Actions → <code>pipeline-vendas</code> → <i>Run workflow</i>.</li>
+        <li><b>Agendado:</b> o bloco <code>schedule</code> (cron <code>0 9 * * *</code>, 06h de Brasília) está pronto no workflow, comentado. Para ligar, basta descomentar.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Secrets e variáveis</h3>
+      <ul class="lst">
+        <li>Secrets: <code>GCP_SA_KEY</code> (JSON da service account) e <code>DB_PASS</code>.</li>
+        <li>Variáveis: <code>PROJECT_ID</code>, <code>REGION</code>, <code>BUCKET</code>, <code>SQL_INSTANCE</code>, <code>DB_NAME</code>, <code>DB_USER</code>, <code>SHEET_ID</code>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="seguranca">
+  <h2>8. Segurança e custo</h2>
+  <div class="grid2">
+    <div>
+      <h3>Segurança</h3>
+      <ul class="lst">
+        <li>Uma service account dedicada, só com os 4 papéis necessários.</li>
+        <li>Senha do banco e chave da service account ficam em GitHub Secrets e no <code>.env</code> local (fora do git), nunca no código.</li>
+        <li>O banco não tem IP liberado: a conexão passa pelo Cloud SQL Connector, autorizada pelo IAM.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Custo</h3>
+      <ul class="lst">
+        <li>Cloud Storage e BigQuery: o volume fica dentro da camada gratuita.</li>
+        <li>GitHub Actions: gratuito para repositório público.</li>
+        <li>Cloud SQL: único item cobrado por hora ligado. Fica desligado e só é ligado para executar.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="executar">
+  <h2>9. Como executar</h2>
+  <ol class="passos">
+    <li>Ligar a instância do Cloud SQL (cerca de 1 a 2 minutos).</li>
+    <li>No GitHub, abrir <b>Actions → pipeline-vendas → Run workflow</b>.</li>
+    <li>Acompanhar o grafo: os jobs ficam verdes conforme terminam.</li>
+    <li>Consultar as tabelas <code>gold</code> no BigQuery.</li>
+    <li>Desligar a instância do Cloud SQL.</li>
+  </ol>
+  <p class="note">Localmente: <code>python pipeline.py</code> roda as 6 etapas em sequência, com as variáveis no <code>.env</code> (modelo em <code>.env.example</code>).</p>
+</section>
+
+<section id="repositorio">
+  <h2>10. Estrutura do repositório</h2>
+  <pre><code>.github/workflows/pipeline.yml   jobs, dependências e gatilhos
+.github/actions/setup/           autenticação no GCP + Python (reutilizado pelos jobs)
+src/comum.py                     configuração, gravação no data lake e conexão no Cloud SQL
+src/extract_*.py                 extração das 3 fontes
+src/run_sql.py                   executa um arquivo .sql no BigQuery
+sql/01_bronze.sql … 03_gold.sql  modelagem das camadas
+seed/                            geração dos dados de exemplo (pedidos e metas)
+pipeline.py                      roda tudo em sequência localmente
+docs/                            diagramas, grafo e esta documentação</code></pre>
+</section>
+
+<section id="negocio">
+  <h2>11. Caso de negócio: conversão de câmbio</h2>
+  <p><b>A pergunta:</b> o time comercial bateu a meta do mês em cada categoria?</p>
+  <p>A loja vende em <b>dólar</b> (os pedidos no Cloud SQL têm <code>valor_usd</code>), mas as <b>metas do comercial são em reais</b> (planilha). Para comparar as duas coisas, cada venda precisa ser convertida para reais.</p>
+
+  <h3>Onde o dólar entra no pipeline</h3>
+  <ol class="passos">
+    <li><code>extract_api.py</code> busca a cotação oficial do dólar (PTAX de venda) de cada dia na API do Banco Central.</li>
+    <li>A silver <code>cotacao_dolar</code> tem um valor para cada dia do ano. Em fim de semana e feriado, quando o Banco Central não publica, vale a cotação do último dia útil.</li>
+    <li>A gold <code>vendas_diarias</code> converte cada pedido pago pela cotação <b>do dia em que o pedido foi feito</b>:</li>
+  </ol>
+  <pre><code>SUM(p.valor_usd * cd.ptax_venda) AS receita_brl   -- junção: cd.dia = p.data_pedido</code></pre>
+  <ol class="passos" start="4">
+    <li>A gold <code>meta_vs_realizado</code> soma a receita em R$ por mês e categoria e compara com a meta.</li>
+  </ol>
+
+  <h3>E se usasse uma cotação fixa?</h3>
+  <p>Um atalho comum é converter tudo por uma cotação só, por exemplo a do primeiro dia útil do ano (02/01: R$ 5,44). Mas o dólar não fica parado:</p>
+  <figure>
+    <div class="figura grafico">{{CAMBIO}}</div>
+  </figure>
+  <p>O erro aparece todo mês, e não sempre para o mesmo lado:</p>
+  <div class="tabela">
+  <table>
+    <tr><th>Mês (2026)</th><th class="n">Vendido (US$)</th><th class="n">Dólar médio</th><th class="n">Receita correta (R$)</th><th class="n">Com cotação fixa (R$)</th><th class="n">Erro (R$)</th></tr>
+    <tr><td>jan</td><td class="n">85.798,27</td><td class="n">5,35</td><td class="n">459.296,70</td><td class="n">466.502,35</td><td class="n">+7.205,65</td></tr>
+    <tr><td>fev</td><td class="n">87.253,95</td><td class="n">5,21</td><td class="n">454.127,64</td><td class="n">474.417,18</td><td class="n">+20.289,54</td></tr>
+    <tr><td>mar</td><td class="n">98.923,86</td><td class="n">5,24</td><td class="n">518.350,98</td><td class="n">537.868,81</td><td class="n">+19.517,83</td></tr>
+    <tr><td>abr</td><td class="n">93.704,15</td><td class="n">5,04</td><td class="n">471.904,06</td><td class="n">509.488,20</td><td class="n">+37.584,14</td></tr>
+    <tr><td>mai</td><td class="n">95.370,91</td><td class="n">4,99</td><td class="n">477.532,58</td><td class="n">518.550,71</td><td class="n">+41.018,13</td></tr>
+    <tr><td>jun</td><td class="n">102.931,52</td><td class="n">5,13</td><td class="n">527.873,43</td><td class="n">559.659,26</td><td class="n">+31.785,83</td></tr>
+    <tr><td>jul</td><td class="n">88.780,29</td><td class="n">5,11</td><td class="n">453.831,74</td><td class="n">482.716,19</td><td class="n">+28.884,45</td></tr>
+    <tr><td>ago</td><td class="n">98.524,74</td><td class="n">5,15</td><td class="n">507.795,57</td><td class="n">535.698,72</td><td class="n">+27.903,15</td></tr>
+    <tr><td>set</td><td class="n">88.603,52</td><td class="n">5,14</td><td class="n">455.879,71</td><td class="n">481.755,06</td><td class="n">+25.875,35</td></tr>
+    <tr><td>out</td><td class="n">91.361,66</td><td class="n">5,12</td><td class="n">467.119,06</td><td class="n">496.751,62</td><td class="n">+29.632,56</td></tr>
+    <tr><td>nov</td><td class="n">146.816,92</td><td class="n">5,65</td><td class="n">828.953,96</td><td class="n">798.272,96</td><td class="n">−30.681,00</td></tr>
+    <tr class="total"><td>total</td><td class="n">1.078.069,79</td><td class="n"></td><td class="n">5.622.665,43</td><td class="n">5.861.681,06</td><td class="n">+239.015,63</td></tr>
+  </table>
+  </div>
+  <p>De fevereiro a outubro, o dólar ficou abaixo de R$ 5,44 e a cotação fixa <b>infla</b> a receita. Em novembro, o dólar subiu e o erro se inverte: a receita fica <b>R$ 30,7 mil abaixo</b> do real.</p>
+
+  <h3>O erro muda a resposta</h3>
+  <p>Com a cotação fixa, 7 metas que <b>não</b> foram batidas aparecem como batidas:</p>
+  <div class="tabela">
+  <table>
+    <tr><th>Mês</th><th>Categoria</th><th class="n">Meta (R$)</th><th class="n">Dólar do dia (correto)</th><th class="n">Cotação fixa</th></tr>
+    <tr><td>jan</td><td>Moda</td><td class="n">56.000,00</td><td class="n">55.615,23 <span class="pill nao">não bateu</span></td><td class="n">56.450,86 <span class="pill ok">bateu</span></td></tr>
+    <tr><td>abr</td><td>Eletrônicos</td><td class="n">260.000,00</td><td class="n">256.449,61 <span class="pill nao">não bateu</span></td><td class="n">276.917,52 <span class="pill ok">bateu</span></td></tr>
+    <tr><td>abr</td><td>Moda</td><td class="n">60.000,00</td><td class="n">59.159,99 <span class="pill nao">não bateu</span></td><td class="n">63.776,18 <span class="pill ok">bateu</span></td></tr>
+    <tr><td>mai</td><td>Casa</td><td class="n">92.000,00</td><td class="n">87.827,89 <span class="pill nao">não bateu</span></td><td class="n">95.620,28 <span class="pill ok">bateu</span></td></tr>
+    <tr><td>jun</td><td>Casa</td><td class="n">86.000,00</td><td class="n">85.590,01 <span class="pill nao">não bateu</span></td><td class="n">90.708,43 <span class="pill ok">bateu</span></td></tr>
+    <tr><td>jul</td><td>Casa</td><td class="n">84.000,00</td><td class="n">83.409,39 <span class="pill nao">não bateu</span></td><td class="n">88.619,29 <span class="pill ok">bateu</span></td></tr>
+    <tr><td>out</td><td>Livros</td><td class="n">6.000,00</td><td class="n">5.706,42 <span class="pill nao">não bateu</span></td><td class="n">6.009,57 <span class="pill ok">bateu</span></td></tr>
+  </table>
+  </div>
+  <div class="tabela">
+  <table>
+    <tr><th></th><th class="n">Dólar do dia</th><th class="n">Cotação fixa</th></tr>
+    <tr><td>Receita de jan a nov (R$)</td><td class="n">5.622.665,43</td><td class="n">5.861.681,06</td></tr>
+    <tr><td>Metas batidas</td><td class="n"><b>22 de 55</b></td><td class="n">29 de 55</td></tr>
+  </table>
+  </div>
+</section>
+
+<p class="note" style="text-align:center;margin:24px 0 8px">Pipeline de Dados Cloud · Google Cloud · Python · SQL · GitHub Actions</p>
+
+</div>
+</main>
+
+<script>
+  // Destaca no menu a seção que está na tela
+  (function () {
+    var links = {};
+    document.querySelectorAll('aside nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    if (!('IntersectionObserver' in window)) return;
+    var atual = null;
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) {
+          if (atual) atual.classList.remove('ativo');
+          atual = links[e.target.id];
+          if (atual) {
+            atual.classList.add('ativo');
+            if (atual.scrollIntoView && window.innerWidth <= 1000) atual.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          }
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { obs.observe(s); });
+  })();
+</script>
+</body>
+</html>

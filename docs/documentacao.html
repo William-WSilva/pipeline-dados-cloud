@@ -3,344 +3,787 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pipeline de Dados Cloud</title>
+<title>Pipeline de Dados Cloud — Documentação</title>
 <style>
-  :root {
-    --bg: #f6f7f9; --card: #ffffff; --text: #1f2328; --muted: #59636e; --line: #d8dee4;
-    --accent: #2b6cb0; --accent-soft: #e8f1fb; --ok: #1a7f37; --ok-soft: #dafbe1; --bad: #b35900; --bad-soft: #fff1e0;
-    --code: #eff1f3;
+  :root{
+    --ink:#16243a;--sub:#5d6b7e;--line:#dfe6ef;--bg:#f4f7fb;--card:#fff;
+    --azul:#1f6feb;--azul-esc:#1d4e89;--azul-cl:#e8f1fd;--azul-borda:#c5d9f3;
+    --verde:#1a7f37;--verde-cl:#e3f5e8;--laranja:#a8560b;--laranja-cl:#fdf0e1;
+    --lateral:250px
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0f1216; --card: #171b21; --text: #e6e9ed; --muted: #9aa4af; --line: #2d333b;
-      --accent: #6aa8ec; --accent-soft: #1a2737; --ok: #57c27a; --ok-soft: #15301f; --bad: #f0a35a; --bad-soft: #3a2614;
-      --code: #222831;
-    }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:16px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI",Roboto,Arial,sans-serif}
+  a{color:var(--azul)}
+
+  /* Menu lateral fixo */
+  aside{position:fixed;top:0;left:0;bottom:0;width:var(--lateral);background:#fff;border-right:1px solid var(--line);padding:18px 14px;overflow:hidden;z-index:10}
+  .marca{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--azul);text-transform:uppercase;padding:0 10px}
+  .marca-tit{font-size:15px;font-weight:700;padding:2px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px;line-height:1.3}
+  .grupo{font-size:10.5px;font-weight:700;letter-spacing:.07em;color:var(--sub);text-transform:uppercase;padding:9px 10px 2px}
+  aside nav a{display:block;font-size:13px;color:var(--ink);text-decoration:none;padding:3px 10px;border-radius:6px;border-left:3px solid transparent}
+  aside nav a:hover{background:var(--azul-cl)}
+  aside nav a.ativo{background:var(--azul-cl);color:var(--azul-esc);font-weight:600;border-left-color:var(--azul)}
+  .lateral-rodape{margin-top:16px;padding:12px 10px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub)}
+
+  /* Conteúdo */
+  main{margin-left:var(--lateral);padding:28px 32px 48px}
+  .wrap{max-width:980px;margin:0 auto}
+  header{background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--azul);border-radius:10px;padding:24px 26px 20px}
+  header .marca{padding:0}
+  h1{margin:4px 0 6px;font-size:28px;line-height:1.25}
+  .lead{font-size:16.5px;color:var(--sub);margin:0;max-width:760px}
+  .meta{color:var(--sub);font-size:13px;margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 18px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin:18px 0}
+  h2{margin:0 0 12px;font-size:19px;border-left:4px solid var(--azul);padding-left:10px}
+  h3{font-size:15px;margin:16px 0 6px;color:var(--azul-esc)}
+  p{margin:6px 0}
+  .tabela{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+  th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--azul-cl);font-weight:600;color:var(--azul-esc)}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.total td{font-weight:600;border-top:2px solid var(--azul-borda)}
+  code{font-family:Consolas,monospace;font-size:12.5px;background:#eef3fa;padding:1px 5px;border-radius:4px}
+  .pill{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:10px;font-weight:600;white-space:nowrap}
+  .ok{background:var(--verde-cl);color:var(--verde)}.nao{background:var(--laranja-cl);color:var(--laranja)}
+  .note{font-size:13px;color:var(--sub)}
+  .destaque{background:var(--azul-cl);border:1px solid var(--azul-borda);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:14.5px}
+  .pergunta{font-size:17px;font-weight:600;color:var(--azul-esc)}
+  ol.passos,ul.lst{margin:6px 0;padding-left:22px}
+  ol.passos li,ul.lst li{margin-bottom:4px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 4px}
+  .kpi{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fbfcfe}
+  .kpi b{display:block;font-size:24px;line-height:1.15;color:var(--azul-esc)}
+  .kpi span{font-size:12.5px;color:var(--sub)}
+  .figura{border:1px solid var(--line);border-radius:8px;background:#fff;overflow-x:auto;padding:10px}
+  .figura svg{display:block;width:100%;max-width:860px;height:auto;margin:0 auto;min-width:620px}
+  pre{background:#0f1b2d;color:#e6edf6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:8px 0}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  .figura.grafico svg{max-width:900px;min-width:640px}
+  .figura.escura{background:#0d1117;padding:0}
+  .figura img{display:block;width:100%;height:auto;min-width:640px}
+  figure{margin:0}
+  figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+
+  /* Telas menores: menu vira faixa fina no topo */
+  @media (max-width:1000px){
+    aside{position:sticky;top:0;bottom:auto;width:auto;height:auto;padding:0;border-right:none;border-bottom:1px solid var(--line);overflow:visible}
+    .marca,.marca-tit,.grupo,.lateral-rodape{display:none}
+    aside nav{display:flex;gap:4px;overflow-x:auto;padding:7px 12px;scrollbar-width:thin}
+    aside nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;border-radius:4px;padding:4px 9px;font-size:13px}
+    aside nav a.ativo{border-bottom-color:var(--azul)}
+    main{margin-left:0;padding:16px 16px 40px}
+    html{scroll-padding-top:56px}
   }
-  :root[data-theme="dark"] {
-    --bg: #0f1216; --card: #171b21; --text: #e6e9ed; --muted: #9aa4af; --line: #2d333b;
-    --accent: #6aa8ec; --accent-soft: #1a2737; --ok: #57c27a; --ok-soft: #15301f; --bad: #f0a35a; --bad-soft: #3a2614;
-    --code: #222831;
+  @media (max-width:760px){
+    .grid2{grid-template-columns:1fr}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    section{padding:18px 16px}
+    header{padding:20px 16px 16px}
+    h1{font-size:24px}
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
-  main { max-width: 1040px; margin: 0 auto; padding: 40px 16px 64px; }
-  header { margin-bottom: 32px; }
-  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  h1 { font-size: 34px; line-height: 1.2; margin: 6px 0 10px; }
-  h2 { font-size: 22px; margin: 0 0 12px; }
-  h3 { font-size: 16px; margin: 18px 0 6px; }
-  p { margin: 0 0 12px; }
-  .lead { font-size: 18px; color: var(--muted); max-width: 760px; }
-  .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--muted); margin-top: 14px; }
-  a { color: var(--accent); }
-  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px; margin-bottom: 20px; }
-  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
-  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
-  .kpi b { display: block; font-size: 28px; line-height: 1.1; }
-  .kpi span { font-size: 13.5px; color: var(--muted); }
-  .pergunta { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 6px; margin: 4px 0 14px; }
-  .figura { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
-  .figura svg, .figura img { display: block; width: 100%; height: auto; min-width: 640px; }
-  .figura.escura { background: #0d1117; }
-  figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
-  .tabela { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
-  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  code { font-family: Consolas, Menlo, monospace; font-size: .9em; background: var(--code); padding: 1px 5px; border-radius: 4px; }
-  .tag { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-  .tag.ok { color: var(--ok); background: var(--ok-soft); }
-  .tag.bad { color: var(--bad); background: var(--bad-soft); }
-  ul, ol { margin: 0 0 12px; padding-left: 22px; }
-  li { margin-bottom: 6px; }
-  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .nota { font-size: 14px; color: var(--muted); }
-  footer { font-size: 13.5px; color: var(--muted); text-align: center; margin-top: 28px; }
-  @media (max-width: 760px) {
-    h1 { font-size: 27px; }
-    .kpis { grid-template-columns: repeat(2, 1fr); }
-    .duas { grid-template-columns: 1fr; }
-    section { padding: 18px; }
+  @media print{
+    aside{display:none}
+    main{margin:0;padding:0}
+    body{background:#fff}
+    section{break-inside:avoid;border:none;padding:8px 0}
   }
 </style>
 </head>
 <body>
+
+<aside>
+  <div class="marca">Documentação</div>
+  <div class="marca-tit">Pipeline de Dados Cloud</div>
+  <nav>
+    <div class="grupo">Técnico</div>
+    <a href="#visao">1. Visão geral</a>
+    <a href="#arquitetura">2. Arquitetura</a>
+    <a href="#infra">3. Infraestrutura GCP</a>
+    <a href="#ingestao">4. Ingestão</a>
+    <a href="#camadas">5. Data lake e camadas</a>
+    <a href="#qualidade">6. Qualidade de dados</a>
+    <a href="#orquestracao">7. Orquestração</a>
+    <a href="#seguranca">8. Segurança e custo</a>
+    <div class="grupo">Operação</div>
+    <a href="#executar">9. Como executar</a>
+    <a href="#repositorio">10. Repositório</a>
+    <div class="grupo">Negócio</div>
+    <a href="#negocio">11. Câmbio (negócio)</a>
+  </nav>
+</aside>
+
 <main>
+<div class="wrap">
 
 <header>
-  <div class="eyebrow">Documentação do projeto · Engenharia de dados</div>
-  <h1>Pipeline de Dados Cloud (GCP)</h1>
-  <p class="lead">Pipeline que busca dados de três fontes diferentes, guarda o dado bruto num data lake e entrega tabelas prontas para análise no BigQuery. Roda inteiro na nuvem, com um clique, pelo GitHub Actions.</p>
-  <div class="meta">
-    <span>Autor: William Silva</span>
-    <span>Dezembro de 2026</span>
-    <span>Código: <a href="https://github.com/William-WSilva/pipeline-dados-cloud">github.com/William-WSilva/pipeline-dados-cloud</a></span>
-  </div>
+  <div class="marca">Engenharia de dados · Google Cloud</div>
+  <h1>Pipeline de Dados Cloud</h1>
+  <p class="lead">Infraestrutura no Google Cloud, ingestão de 3 fontes em Python, data lake no Cloud Storage, modelagem medalhão no BigQuery e orquestração com GitHub Actions.</p>
+  <div class="meta"><span>William Silva</span><span>Atualizada em 01/12/2026</span><span>Código: <a href="https://github.com/William-WSilva/pipeline-dados-cloud">github.com/William-WSilva/pipeline-dados-cloud</a></span></div>
 </header>
 
-<div class="kpis">
-  <div class="kpi"><b>3</b><span>fontes integradas: API, banco de dados e planilha</span></div>
-  <div class="kpi"><b>4</b><span>camadas: raw, bronze, silver e gold</span></div>
-  <div class="kpi"><b>~1,5 min</b><span>por execução completa na nuvem</span></div>
-  <div class="kpi"><b>22 de 55</b><span>metas mensais batidas (jan a nov/2026)</span></div>
-</div>
-
-<section>
-  <h2>O problema</h2>
-  <div class="pergunta"><strong>Pergunta de negócio:</strong> um e-commerce vende em dólar. Quanto faturou em reais, pela cotação do dia, e bateu a meta mensal de cada categoria?</div>
-  <p>Para responder, é preciso juntar informações que vivem em lugares diferentes: os pedidos ficam no banco de dados da loja, a cotação do dólar vem do Banco Central e as metas são definidas pelo time comercial numa planilha. O pipeline faz essa junção de forma automática e repetível.</p>
-  <p class="nota">Pedidos, clientes e metas são fictícios, gerados com semente fixa para o resultado ser reproduzível. A cotação do dólar é real, da API do Banco Central.</p>
+<section id="visao">
+  <h2>1. Visão geral</h2>
+  <p>Pipeline de engenharia de dados ponta a ponta no Google Cloud: do banco transacional até tabelas prontas para análise, executado na nuvem pelo GitHub Actions.</p>
+  <h3>O que foi construído</h3>
+  <ul class="lst">
+    <li><b>Infraestrutura cloud:</b> instância Cloud SQL (PostgreSQL), bucket no Cloud Storage, datasets no BigQuery e service account com permissões mínimas.</li>
+    <li><b>Ingestão:</b> 3 fontes de naturezas diferentes (banco relacional, API REST e planilha), extraídas em Python.</li>
+    <li><b>Data lake:</b> dado bruto guardado por dia de carga no Cloud Storage.</li>
+    <li><b>Modelagem:</b> camadas medalhão (bronze, silver e gold) em SQL no BigQuery.</li>
+    <li><b>Orquestração:</b> GitHub Actions com 6 jobs e dependências entre eles, com disparo manual ou agendado.</li>
+    <li><b>Caso de negócio:</b> vendas em dólar convertidas para reais pela cotação do dia e comparadas com a meta mensal.</li>
+  </ul>
+  <h3>Stack</h3>
+  <div class="tabela">
+  <table>
+    <tr><th>Área</th><th>Tecnologias</th></tr>
+    <tr><td><b>Google Cloud</b></td><td>Cloud SQL (PostgreSQL 16) · Cloud Storage · BigQuery · IAM</td></tr>
+    <tr><td><b>Linguagens</b></td><td>Python 3.12 · SQL (BigQuery)</td></tr>
+    <tr><td><b>Orquestração</b></td><td>GitHub Actions (workflow com dependências + action composta de setup)</td></tr>
+    <tr><td><b>Fontes</b></td><td>PostgreSQL · API do Banco Central (SGS) · Google Sheets API</td></tr>
+    <tr><td><b>Bibliotecas</b></td><td><code>google-cloud-storage</code> · <code>google-cloud-bigquery</code> · <code>cloud-sql-python-connector</code> · <code>gspread</code> · <code>requests</code></td></tr>
+  </table>
+  </div>
 </section>
 
-<section>
-  <h2>Arquitetura</h2>
-  <figure style="margin:0">
-    <div class="figura"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<section id="arquitetura">
+  <h2>2. Arquitetura</h2>
+  <p>No topo, o código e a orquestração (GitHub). No centro, o caminho do dado, de cima para baixo: fontes → ingestão → Cloud Storage → BigQuery. À direita, os jobs do workflow e o que cada um executa.</p>
+  <figure>
+    <div class="figura"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1320" width="1000" height="1320" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <title>Arquitetura do pipeline de dados</title>
   <defs>
-    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    <marker id="seta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0.8 L9,5 L0,9.2 z" fill="#6b7280"/>
     </marker>
+    <marker id="setaA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0.8 L9,5 L0,9.2 z" fill="#2088ff"/>
+    </marker>
+    <filter id="sombra" x="-5%" y="-5%" width="110%" height="125%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#111827" flood-opacity=".08"/>
+    </filter>
+
+    <!-- Ícones (24x24) -->
+    <symbol id="i-api" viewBox="0 0 24 24">
+      <rect x="1" y="1" width="22" height="22" rx="5" fill="#0e7490"/>
+      <path d="M9.5 6.5c-1.6 0-2 .8-2 2v1.6c0 .9-.5 1.4-1.4 1.4.9 0 1.4.5 1.4 1.4v1.6c0 1.2.4 2 2 2M14.5 6.5c1.6 0 2 .8 2 2v1.6c0 .9.5 1.4 1.4 1.4-.9 0-1.4.5-1.4 1.4v1.6c0 1.2-.4 2-2 2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-db" viewBox="0 0 24 24">
+      <path d="M4 5.5C4 3.6 7.6 2 12 2s8 1.6 8 3.5v13C20 20.4 16.4 22 12 22s-8-1.6-8-3.5z" fill="#4285f4"/>
+      <path d="M4 5.5C4 7.4 7.6 9 12 9s8-1.6 8-3.5M4 12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5" stroke="#fff" stroke-width="1.4" fill="none"/>
+    </symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24">
+      <path d="M5 1h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#188038"/>
+      <path d="M15 1v5h5" fill="#8ccf9e"/>
+      <rect x="6.5" y="10" width="11" height="9" fill="#fff"/>
+      <path d="M10.2 10v9M13.8 10v9M6.5 13h11M6.5 16h11" stroke="#188038" stroke-width="1.1"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="11" fill="#24292f"/>
+      <circle cx="8.5" cy="7" r="1.9" fill="#fff"/>
+      <circle cx="8.5" cy="17" r="1.9" fill="#fff"/>
+      <circle cx="15.5" cy="9.5" r="1.9" fill="#fff"/>
+      <path d="M8.5 8.9v6.2M15.5 11.4c0 2.6-3.2 2.4-6.2 4.2" stroke="#fff" stroke-width="1.5" fill="none"/>
+    </symbol>
+    <symbol id="i-actions" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="11" fill="#2088ff"/>
+      <path d="M9.5 7.2v9.6l7.4-4.8z" fill="#fff"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="none" stroke="#2088ff" stroke-width="2"/>
+      <path d="M10 7.8v8.4l6.4-4.2z" fill="#2088ff"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="none" stroke="#2088ff" stroke-width="2"/>
+      <path d="M12 6.5V12l3.8 2.4" stroke="#2088ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24">
+      <circle cx="8" cy="12" r="5.2" fill="none" stroke="#b7791f" stroke-width="2.4"/>
+      <path d="M13 12h9M18.5 12v3.6M21.5 12v2.6" stroke="#b7791f" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-py" viewBox="0 0 24 24">
+      <path d="M5 1h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#3776ab"/>
+      <path d="M15 1v5h5" fill="#9cc0e0"/>
+      <text x="11.5" y="17.5" font-size="8" font-weight="700" fill="#ffd43b" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">py</text>
+    </symbol>
+    <symbol id="i-bucket" viewBox="0 0 24 24">
+      <rect x="1" y="1" width="22" height="22" rx="5" fill="#4285f4"/>
+      <path d="M6 8h12l-1.6 10H7.6z" fill="#fff"/>
+      <ellipse cx="12" cy="8" rx="6" ry="1.6" fill="#aecbfa"/>
+    </symbol>
+    <symbol id="i-bq" viewBox="0 0 24 24">
+      <path d="M7 2h10l5 10-5 10H7L2 12z" fill="#4285f4"/>
+      <circle cx="11" cy="11" r="4.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+      <path d="M14 14l3.5 3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <path d="M9.5 12.5v-2M11 12.5V9.5M12.5 12.5v-1.5" stroke="#fff" stroke-width="1.2"/>
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24">
+      <path d="M7 19a5 5 0 0 1-.6-10A6.5 6.5 0 0 1 19 9.6 4.8 4.8 0 0 1 18 19z" fill="#4285f4"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <rect x="1" y="1" width="22" height="22" rx="5" fill="#c9a227"/>
+      <path d="M7 17v-4M11 17V8M15 17v-6M19 17V6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+
     <style>
-      .rotulo { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606a; }
-      .tit { font-size: 15px; font-weight: 600; fill: #1f2328; }
-      .sub { font-size: 12.5px; fill: #57606a; }
-      .mono { font-size: 12.5px; font-family: Consolas, Menlo, monospace; fill: #1f2328; }
-      .monosub { font-size: 11.5px; font-family: Consolas, Menlo, monospace; fill: #57606a; }
-      .lig { stroke: #57606a; stroke-width: 1.6; fill: none; marker-end: url(#seta); }
+      .faixa { font-size: 11px; font-weight: 700; letter-spacing: .08em; fill: #374151; }
+      .faixasub { font-size: 10.5px; fill: #6b7280; }
+      .tit { font-size: 14px; font-weight: 600; fill: #111827; }
+      .sub { font-size: 11.5px; fill: #4b5563; }
+      .mono { font-size: 12px; font-family: Consolas, Menlo, monospace; fill: #111827; }
+      .monop { font-size: 11px; font-family: Consolas, Menlo, monospace; fill: #4b5563; }
+      .pilltxt { font-size: 10.5px; font-weight: 600; fill: #4b5563; text-anchor: middle; }
+      .lig { stroke: #6b7280; stroke-width: 1.5; fill: none; marker-end: url(#seta); }
+      .exec { stroke: #2088ff; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; marker-end: url(#setaA); }
+      .job { font-size: 11.5px; font-family: Consolas, Menlo, monospace; fill: #0b4f9c; }
+      .needs { font-size: 10px; font-family: Consolas, Menlo, monospace; fill: #2088ff; }
     </style>
   </defs>
 
-  <rect width="1200" height="520" fill="#ffffff"/>
+  <rect width="1000" height="1320" fill="#ffffff"/>
 
-  <!-- Rótulos das colunas -->
-  <text class="rotulo" x="20" y="38">FONTES</text>
-  <text class="rotulo" x="290" y="38">INGESTÃO · PYTHON</text>
-  <text class="rotulo" x="540" y="38">DATA LAKE · CLOUD STORAGE</text>
-  <text class="rotulo" x="830" y="38">BIGQUERY · CAMADAS MEDALHÃO</text>
+  <!-- ===================== ORQUESTRAÇÃO (topo) ===================== -->
+  <rect x="10" y="10" width="980" height="170" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text class="faixa" x="26" y="38">CÓDIGO E</text>
+  <text class="faixa" x="26" y="52">ORQUESTRAÇÃO</text>
+  <text class="faixasub" x="26" y="70">GitHub</text>
 
-  <!-- Fontes -->
-  <g>
-    <rect x="20" y="56" width="210" height="84" rx="8" fill="#eef3fc" stroke="#4a6fd1" stroke-width="1.4"/>
-    <text class="tit" x="36" y="88">API Banco Central</text>
-    <text class="sub" x="36" y="110">PTAX do dólar (diária)</text>
-    <text class="sub" x="36" y="128">REST · JSON</text>
-
-    <rect x="20" y="166" width="210" height="84" rx="8" fill="#eef3fc" stroke="#4a6fd1" stroke-width="1.4"/>
-    <text class="tit" x="36" y="198">Cloud SQL (Postgres)</text>
-    <text class="sub" x="36" y="220">clientes e pedidos em USD</text>
-    <text class="sub" x="36" y="238">banco transacional</text>
-
-    <rect x="20" y="276" width="210" height="84" rx="8" fill="#eef3fc" stroke="#4a6fd1" stroke-width="1.4"/>
-    <text class="tit" x="36" y="308">Google Sheets</text>
-    <text class="sub" x="36" y="330">metas mensais em BRL</text>
-    <text class="sub" x="36" y="348">por categoria</text>
+  <g filter="url(#sombra)">
+    <rect x="130" y="28" width="250" height="134" rx="8" fill="#fff" stroke="#d0d7de"/>
+    <rect x="420" y="28" width="280" height="134" rx="8" fill="#fff" stroke="#2088ff" stroke-width="1.4"/>
+    <rect x="740" y="28" width="240" height="134" rx="8" fill="#fff" stroke="#d0d7de"/>
   </g>
+  <use href="#i-github" xlink:href="#i-github" x="144" y="40" width="26" height="26"/>
+  <text class="tit" x="180" y="58">Repositório GitHub</text>
+  <text class="sub" x="146" y="88">código versionado:</text>
+  <text class="monop" x="146" y="108">src/ (Python) · sql/ (BigQuery)</text>
+  <text class="monop" x="146" y="126">.github/workflows/pipeline.yml</text>
+  <text class="sub" x="146" y="148">a cada execução, o job baixa o código</text>
 
-  <!-- Ingestão -->
+  <use href="#i-actions" xlink:href="#i-actions" x="434" y="40" width="26" height="26"/>
+  <text class="tit" x="470" y="58">GitHub Actions</text>
+  <text class="sub" x="436" y="84">dispara o pipeline de dois jeitos:</text>
+  <use href="#i-play" xlink:href="#i-play" x="436" y="94" width="16" height="16"/>
+  <text class="sub" x="458" y="106"><tspan font-weight="600" fill="#111827">manual</tspan> · botão Run workflow</text>
+  <use href="#i-clock" xlink:href="#i-clock" x="436" y="116" width="16" height="16"/>
+  <text class="sub" x="458" y="128"><tspan font-weight="600" fill="#111827">agendado</tspan> · cron diário 06h (produção)</text>
+  <text class="sub" x="436" y="150">cada job roda numa máquina Linux nova</text>
+
+  <use href="#i-key" xlink:href="#i-key" x="754" y="40" width="26" height="26"/>
+  <text class="tit" x="790" y="58">GitHub Secrets</text>
+  <text class="monop" x="756" y="88">GCP_SA_KEY · DB_PASS</text>
+  <text class="sub" x="756" y="110">o job entra no Google Cloud como</text>
+  <text class="sub" x="756" y="126">a service account sa-pipeline (IAM)</text>
+  <text class="sub" x="756" y="148">nenhuma senha no código</text>
+
+  <path class="lig" d="M380,95 L418,95"/>
+  <path class="lig" d="M740,95 L702,95"/>
+
+  <!-- Actions → coluna de jobs -->
+  <path class="exec" d="M560,162 L560,192 L865,192 L865,226"/>
+  <rect x="612" y="183" width="116" height="18" rx="9" fill="#fff" stroke="#b6d4fb"/>
+  <text class="pilltxt" x="670" y="196" style="fill:#0b4f9c">executa os 6 jobs</text>
+
+  <!-- ===================== COLUNA DE JOBS (direita) ===================== -->
+  <rect x="740" y="228" width="250" height="912" rx="12" fill="#f3f8ff" stroke="#b6d4fb" stroke-dasharray="6 4"/>
+  <text class="faixa" x="756" y="252" style="fill:#0b4f9c">JOBS DO WORKFLOW</text>
+  <text class="faixasub" x="756" y="268">needs = espera o anterior</text>
+
+  <!-- extratores (paralelo) -->
   <g>
-    <rect x="290" y="72" width="190" height="52" rx="8" fill="#eaf6ee" stroke="#2f9e5a" stroke-width="1.4"/>
-    <text class="mono" x="306" y="103">extract_api.py</text>
-    <rect x="290" y="182" width="190" height="52" rx="8" fill="#eaf6ee" stroke="#2f9e5a" stroke-width="1.4"/>
-    <text class="mono" x="306" y="213">extract_sql.py</text>
-    <rect x="290" y="292" width="190" height="52" rx="8" fill="#eaf6ee" stroke="#2f9e5a" stroke-width="1.4"/>
-    <text class="mono" x="306" y="323">extract_sheets.py</text>
+    <rect x="756" y="424" width="218" height="26" rx="6" fill="#fff" stroke="#2088ff"/>
+    <rect x="756" y="456" width="218" height="26" rx="6" fill="#fff" stroke="#2088ff"/>
+    <rect x="756" y="488" width="218" height="26" rx="6" fill="#fff" stroke="#2088ff"/>
+    <text class="job" x="768" y="441">extract_api</text>
+    <text class="job" x="768" y="473">extract_sql</text>
+    <text class="job" x="768" y="505">extract_sheets</text>
+    <text class="needs" x="900" y="441">paralelo</text>
+    <text class="needs" x="900" y="473">paralelo</text>
+    <text class="needs" x="900" y="505">paralelo</text>
   </g>
-  <path class="lig" d="M230,98 L288,98"/>
-  <path class="lig" d="M230,208 L288,208"/>
-  <path class="lig" d="M230,318 L288,318"/>
+  <rect x="756" y="832" width="218" height="26" rx="6" fill="#fff" stroke="#2088ff"/>
+  <text class="job" x="768" y="849">bronze</text>
+  <rect x="756" y="947" width="218" height="26" rx="6" fill="#fff" stroke="#2088ff"/>
+  <text class="job" x="768" y="964">silver</text>
+  <rect x="756" y="1057" width="218" height="26" rx="6" fill="#fff" stroke="#2088ff"/>
+  <text class="job" x="768" y="1074">gold</text>
+
+  <path class="lig" d="M865,514 L865,830"/>
+  <rect x="760" y="648" width="210" height="44" rx="6" fill="#fff" stroke="#b6d4fb"/>
+  <text class="needs" x="865" y="666" text-anchor="middle">needs: os 3 extratores</text>
+  <text class="faixasub" x="865" y="682" text-anchor="middle">só começa quando os 3 terminam</text>
+  <path class="lig" d="M865,858 L865,945"/>
+  <text class="needs" x="873" y="906">needs: bronze</text>
+  <path class="lig" d="M865,973 L865,1055"/>
+  <text class="needs" x="873" y="1018">needs: silver</text>
+
+  <!-- jobs → o que executam -->
+  <path class="exec" d="M756,469 L704,469"/>
+  <path class="exec" d="M756,845 L704,845"/>
+  <path class="exec" d="M756,960 L704,960"/>
+  <path class="exec" d="M756,1070 L704,1070"/>
+
+  <!-- ===================== FONTES ===================== -->
+  <rect x="10" y="228" width="710" height="150" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text class="faixa" x="26" y="256">FONTES</text>
+  <text class="faixasub" x="26" y="274">onde o dado</text><text class="faixasub" x="26" y="288">nasce</text>
+
+  <g filter="url(#sombra)">
+    <rect x="130" y="246" width="180" height="114" rx="8" fill="#fff" stroke="#d1d5db"/>
+    <rect x="325" y="246" width="180" height="114" rx="8" fill="#fff" stroke="#d1d5db"/>
+    <rect x="520" y="246" width="180" height="114" rx="8" fill="#fff" stroke="#d1d5db"/>
+  </g>
+  <use href="#i-api" xlink:href="#i-api" x="142" y="258" width="24" height="24"/>
+  <text class="tit" x="174" y="275">API Banco Central</text>
+  <text class="sub" x="142" y="304">cotação do dólar (PTAX)</text>
+  <text class="sub" x="142" y="321">REST · JSON · pública</text>
+
+  <use href="#i-db" xlink:href="#i-db" x="337" y="258" width="24" height="24"/>
+  <text class="tit" x="369" y="275">Cloud SQL</text>
+  <text class="sub" x="337" y="304">PostgreSQL 16 · us-central1</text>
+  <text class="sub" x="337" y="321">clientes e pedidos (US$)</text>
+  <rect x="337" y="333" width="78" height="17" rx="8.5" fill="#e8f0fe"/>
+  <text x="376" y="345" text-anchor="middle" font-size="10" font-weight="600" fill="#1a56c4">Google Cloud</text>
+
+  <use href="#i-sheet" xlink:href="#i-sheet" x="532" y="258" width="24" height="24"/>
+  <text class="tit" x="564" y="275">Google Sheets</text>
+  <text class="sub" x="532" y="304">metas mensais (R$)</text>
+  <text class="sub" x="532" y="321">por categoria</text>
+
+  <!-- ===================== INGESTÃO ===================== -->
+  <rect x="10" y="408" width="710" height="125" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text class="faixa" x="26" y="436">INGESTÃO</text>
+  <text class="faixasub" x="26" y="454">Python 3.12</text>
+
+  <g filter="url(#sombra)">
+    <rect x="130" y="428" width="180" height="84" rx="8" fill="#fff" stroke="#d1d5db"/>
+    <rect x="325" y="428" width="180" height="84" rx="8" fill="#fff" stroke="#d1d5db"/>
+    <rect x="520" y="428" width="180" height="84" rx="8" fill="#fff" stroke="#d1d5db"/>
+  </g>
+  <use href="#i-py" xlink:href="#i-py" x="142" y="440" width="22" height="22"/>
+  <text class="mono" x="172" y="456">extract_api.py</text>
+  <text class="sub" x="142" y="484">requests, 3 tentativas</text>
+  <use href="#i-py" xlink:href="#i-py" x="337" y="440" width="22" height="22"/>
+  <text class="mono" x="367" y="456">extract_sql.py</text>
+  <text class="sub" x="337" y="484">Cloud SQL Connector</text>
+  <text class="sub" x="337" y="500">(IAM, sem IP liberado)</text>
+  <use href="#i-py" xlink:href="#i-py" x="532" y="440" width="22" height="22"/>
+  <text class="mono" x="562" y="456">extract_sheets.py</text>
+  <text class="sub" x="532" y="484">gspread · Sheets API</text>
+
+  <path class="lig" d="M220,360 L220,426"/>
+  <path class="lig" d="M415,360 L415,426"/>
+  <path class="lig" d="M610,360 L610,426"/>
+
+  <!-- ===================== GOOGLE CLOUD (região) ===================== -->
+  <rect x="10" y="563" width="710" height="580" rx="12" fill="#fbfdff" stroke="#4285f4" stroke-width="1.3" stroke-dasharray="7 5"/>
+  <use href="#i-cloud" xlink:href="#i-cloud" x="24" y="572" width="24" height="24"/>
+  <text x="54" y="589" font-size="11.5" font-weight="700" letter-spacing=".08em" fill="#1a56c4">GOOGLE CLOUD</text>
 
   <!-- Data lake -->
-  <g>
-    <rect x="540" y="56" width="230" height="304" rx="8" fill="#e8f2fb" stroke="#2b7bc0" stroke-width="1.4"/>
-    <text class="tit" x="556" y="86">Camada raw</text>
-    <text class="sub" x="556" y="106">dado como veio, em NDJSON</text>
-    <text class="mono" x="556" y="144">raw/</text>
-    <text class="mono" x="572" y="168">api_ptax/</text>
-    <text class="mono" x="572" y="192">sql_clientes/</text>
-    <text class="mono" x="572" y="216">sql_pedidos/</text>
-    <text class="mono" x="572" y="240">sheets_metas/</text>
-    <line x1="556" y1="266" x2="754" y2="266" stroke="#b6d2ec"/>
-    <text class="sub" x="556" y="290">uma pasta por dia de carga:</text>
-    <text class="monosub" x="556" y="312">data_carga=AAAA-MM-DD/</text>
-    <text class="monosub" x="572" y="332">dados.json</text>
+  <text class="faixa" x="26" y="630">DATA LAKE</text>
+  <text class="faixasub" x="26" y="648">Cloud Storage</text>
+  <text class="faixasub" x="26" y="662">região US</text>
+  <g filter="url(#sombra)">
+    <rect x="130" y="612" width="570" height="112" rx="8" fill="#fff" stroke="#d1d5db"/>
   </g>
-  <path class="lig" d="M480,98 L538,98"/>
-  <path class="lig" d="M480,208 L538,208"/>
-  <path class="lig" d="M480,318 L538,318"/>
+  <use href="#i-bucket" xlink:href="#i-bucket" x="144" y="624" width="24" height="24"/>
+  <text class="tit" x="176" y="641">Bucket · camada raw</text>
+  <text class="sub" x="146" y="666">o dado exatamente como veio, em NDJSON, uma pasta por dia de carga</text>
+  <g>
+    <rect x="146" y="680" width="100" height="24" rx="5" fill="#f3f4f6"/>
+    <rect x="254" y="680" width="118" height="24" rx="5" fill="#f3f4f6"/>
+    <rect x="380" y="680" width="110" height="24" rx="5" fill="#f3f4f6"/>
+    <rect x="498" y="680" width="112" height="24" rx="5" fill="#f3f4f6"/>
+    <text class="monop" x="154" y="696" style="fill:#111827">api_ptax/</text>
+    <text class="monop" x="262" y="696" style="fill:#111827">sql_clientes/</text>
+    <text class="monop" x="388" y="696" style="fill:#111827">sql_pedidos/</text>
+    <text class="monop" x="506" y="696" style="fill:#111827">sheets_metas/</text>
+    <text class="monop" x="618" y="696">data_carga=…/</text>
+  </g>
+  <path class="lig" d="M220,512 L220,610"/>
+  <path class="lig" d="M415,512 L415,610"/>
+  <path class="lig" d="M610,512 L610,610"/>
+  <rect x="345" y="543" width="140" height="18" rx="9" fill="#fff" stroke="#d1d5db"/><text class="pilltxt" x="415" y="556">google-cloud-storage</text>
 
   <!-- BigQuery -->
-  <g>
-    <rect x="830" y="56" width="350" height="84" rx="8" fill="#f8ebdd" stroke="#b8732e" stroke-width="1.4"/>
-    <text class="tit" x="846" y="86">Bronze</text>
-    <text class="sub" x="846" y="108">tabelas externas lendo o GCS, sem transformar</text>
-    <text class="sub" x="846" y="126">pasta data_carga vira coluna (partição Hive)</text>
+  <text class="faixa" x="26" y="790">BIGQUERY</text>
+  <text class="faixasub" x="26" y="808">camadas</text><text class="faixasub" x="26" y="822">medalhão</text>
+  <text class="faixasub" x="26" y="836">região US</text>
+  <use href="#i-bq" xlink:href="#i-bq" x="28" y="848" width="28" height="28"/>
 
-    <rect x="830" y="166" width="350" height="84" rx="8" fill="#eef0f3" stroke="#7d8794" stroke-width="1.4"/>
-    <text class="tit" x="846" y="196">Silver</text>
-    <text class="sub" x="846" y="218">tipagem, padronização, deduplicação</text>
-    <text class="sub" x="846" y="236">calendário de câmbio (fim de semana herda)</text>
-
-    <rect x="830" y="276" width="350" height="84" rx="8" fill="#fbf2d2" stroke="#c49b14" stroke-width="1.4"/>
-    <text class="tit" x="846" y="306">Gold</text>
-    <text class="mono" x="846" y="328">vendas_diarias</text>
-    <text class="mono" x="846" y="348">meta_vs_realizado</text>
+  <g filter="url(#sombra)">
+    <rect x="130" y="800" width="570" height="90" rx="8" fill="#fff" stroke="#d1d5db"/>
+    <rect x="130" y="915" width="570" height="90" rx="8" fill="#fff" stroke="#d1d5db"/>
+    <rect x="130" y="1030" width="570" height="85" rx="8" fill="#fff" stroke="#d1d5db"/>
   </g>
-  <path class="lig" d="M770,98 L828,98"/>
-  <path class="lig" d="M1005,140 L1005,164"/>
-  <path class="lig" d="M1005,250 L1005,274"/>
+  <rect x="130" y="800" width="5" height="90" rx="2" fill="#b8732e"/>
+  <rect x="130" y="915" width="5" height="90" rx="2" fill="#8a96a8"/>
+  <rect x="130" y="1030" width="5" height="85" rx="2" fill="#c9a227"/>
 
-  <!-- Orquestração -->
-  <g>
-    <rect x="20" y="404" width="1160" height="96" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.4" stroke-dasharray="6 4"/>
-    <text class="rotulo" x="36" y="430">ORQUESTRAÇÃO · GITHUB ACTIONS</text>
-    <text class="sub" x="36" y="456">6 jobs com dependência: os 3 extratores rodam em paralelo; bronze, silver e gold rodam em sequência depois deles.</text>
-    <text class="sub" x="36" y="478">Disparo manual (Run workflow). Credenciais em GitHub Secrets; a service account tem só as permissões necessárias.</text>
+  <text class="tit" x="148" y="825">Bronze <tspan class="sub" font-weight="400">· dataset bronze</tspan></text>
+  <text class="sub" x="148" y="846">tabelas externas lendo o bucket, sem transformar;</text>
+  <text class="sub" x="148" y="862">a pasta data_carga vira coluna (partição Hive)</text>
+  <text class="mono" x="500" y="829">api_ptax</text>
+  <text class="mono" x="500" y="847">sql_clientes</text>
+  <text class="mono" x="500" y="865">sql_pedidos</text>
+  <text class="mono" x="500" y="883">sheets_metas</text>
+
+  <text class="tit" x="148" y="940">Silver <tspan class="sub" font-weight="400">· dataset silver</tspan></text>
+  <text class="sub" x="148" y="961">tipagem, padronização, deduplicação,</text>
+  <text class="sub" x="148" y="977">calendário de câmbio (fim de semana herda</text>
+  <text class="sub" x="148" y="993">o último dia útil)</text>
+  <text class="mono" x="500" y="944">pedidos</text>
+  <text class="mono" x="500" y="962">clientes</text>
+  <text class="mono" x="500" y="980">cotacao_dolar</text>
+  <text class="mono" x="500" y="998">metas</text>
+
+  <text class="tit" x="148" y="1055">Gold <tspan class="sub" font-weight="400">· dataset gold</tspan></text>
+  <text class="sub" x="148" y="1076">regras de negócio: pedidos pagos,</text>
+  <text class="sub" x="148" y="1092">conversão para R$ pela cotação do dia</text>
+  <text class="mono" x="500" y="1066">vendas_diarias</text>
+  <text class="mono" x="500" y="1086">meta_vs_realizado</text>
+
+  <path class="lig" d="M415,724 L415,798"/>
+  <rect x="355" y="752" width="120" height="18" rx="9" fill="#fff" stroke="#d1d5db"/><text class="pilltxt" x="415" y="765">tabela externa</text>
+  <path class="lig" d="M415,890 L415,913"/>
+  <path class="lig" d="M415,1005 L415,1028"/>
+
+  <!-- ===================== CONSUMO ===================== -->
+  <rect x="10" y="1175" width="980" height="130" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text class="faixa" x="26" y="1203">CONSUMO</text>
+  <g filter="url(#sombra)">
+    <rect x="130" y="1195" width="570" height="92" rx="8" fill="#fff" stroke="#d1d5db"/>
   </g>
-  <path d="M385,382 L385,402 M655,382 L655,402 M1005,382 L1005,402" stroke="#8c959f" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <use href="#i-chart" xlink:href="#i-chart" x="144" y="1207" width="24" height="24"/>
+  <text class="tit" x="176" y="1224">Tabelas gold prontas para análise</text>
+  <text class="sub" x="146" y="1250">meta × realizado em R$ por mês e categoria</text>
+  <text class="sub" x="146" y="1268">consulta SQL no BigQuery ou relatório (Power BI, Looker Studio)</text>
+  <path class="lig" d="M415,1115 L415,1193"/>
 </svg>
 </div>
-    <figcaption>Fluxo da esquerda para a direita: extração em Python, dado bruto no Cloud Storage e modelagem em camadas no BigQuery.</figcaption>
   </figure>
 </section>
 
-<section>
-  <h2>Fontes de dados</h2>
+<section id="infra">
+  <h2>3. Infraestrutura no Google Cloud</h2>
   <div class="tabela">
   <table>
-    <thead><tr><th>Fonte</th><th>O que traz</th><th>Como o pipeline acessa</th></tr></thead>
-    <tbody>
-      <tr><td>API do Banco Central (SGS)</td><td>Cotação PTAX de venda do dólar, por dia útil</td><td>Requisição HTTP, com 3 tentativas em caso de falha</td></tr>
-      <tr><td>Cloud SQL (PostgreSQL)</td><td>Clientes e pedidos da loja, com valor em dólar e status (pago, cancelado, devolvido)</td><td>Cloud SQL Python Connector, autenticado pela service account (sem liberar IP público)</td></tr>
-      <tr><td>Google Sheets</td><td>Meta mensal de receita em reais, por categoria</td><td>API do Google Sheets, com a service account como editora da planilha</td></tr>
-    </tbody>
+    <tr><th>Serviço</th><th>Recurso</th><th>Configuração</th><th>Papel no pipeline</th></tr>
+    <tr><td><b>Cloud SQL</b></td><td>instância <code>vendas-pg</code>, banco <code>vendas</code></td><td>PostgreSQL 16, <code>db-f1-micro</code>, us-central1</td><td>Fonte transacional: clientes e pedidos da loja</td></tr>
+    <tr><td><b>Cloud Storage</b></td><td>bucket <code>&lt;projeto&gt;-lake</code></td><td>região US</td><td>Data lake: camada raw, dado bruto por dia de carga</td></tr>
+    <tr><td><b>BigQuery</b></td><td>datasets <code>bronze</code>, <code>silver</code>, <code>gold</code></td><td>região US</td><td>Data warehouse com as camadas medalhão</td></tr>
+    <tr><td><b>IAM</b></td><td>service account <code>sa-pipeline</code></td><td>4 papéis (abaixo)</td><td>Identidade única usada pelo pipeline</td></tr>
   </table>
   </div>
-</section>
-
-<section>
-  <h2>Camadas e volumes</h2>
-  <p>A modelagem segue o padrão medalhão: cada camada tem uma responsabilidade, e um problema pode ser rastreado até a origem.</p>
+  <h3>Papéis da service account (só o necessário)</h3>
   <div class="tabela">
   <table>
-    <thead><tr><th>Camada</th><th>Responsabilidade</th><th>Tabelas</th><th style="text-align:right">Linhas</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Raw</strong><br><span class="nota">Cloud Storage</span></td><td>Cópia fiel do que a fonte entregou, em arquivos JSON, separada por dia de carga. Permite reprocessar sem consultar a fonte de novo.</td><td><code>raw/&lt;fonte&gt;/data_carga=AAAA-MM-DD/</code></td><td class="n">—</td></tr>
-      <tr><td><strong>Bronze</strong><br><span class="nota">BigQuery</span></td><td>Tabelas externas que leem os arquivos do data lake direto, sem transformar. Acumula todas as cargas.</td><td><code>api_ptax</code>, <code>sql_clientes</code>, <code>sql_pedidos</code>, <code>sheets_metas</code></td><td class="n">11.712</td></tr>
-      <tr><td rowspan="4"><strong>Silver</strong><br><span class="nota">BigQuery</span></td><td rowspan="4">Dado limpo e confiável: tipos corretos, textos padronizados, sem duplicidade.</td><td><code>pedidos</code></td><td class="n">5.261</td></tr>
-      <tr><td><code>clientes</code></td><td class="n">300</td></tr>
-      <tr><td><code>cotacao_dolar</code></td><td class="n">353</td></tr>
-      <tr><td><code>metas</code></td><td class="n">55</td></tr>
-      <tr><td rowspan="2"><strong>Gold</strong><br><span class="nota">BigQuery</span></td><td rowspan="2">Regras de negócio aplicadas, pronto para relatório.</td><td><code>vendas_diarias</code>: receita em USD e BRL por dia, categoria e país</td><td class="n">3.588</td></tr>
-      <tr><td><code>meta_vs_realizado</code>: meta, realizado e % de atingimento por mês e categoria</td><td class="n">55</td></tr>
-    </tbody>
+    <tr><th>Papel</th><th>Para quê</th></tr>
+    <tr><td><code>roles/storage.objectAdmin</code></td><td>Gravar e ler arquivos no bucket</td></tr>
+    <tr><td><code>roles/bigquery.dataEditor</code></td><td>Criar e substituir tabelas nos datasets</td></tr>
+    <tr><td><code>roles/bigquery.jobUser</code></td><td>Executar consultas</td></tr>
+    <tr><td><code>roles/cloudsql.client</code></td><td>Conectar na instância pelo Cloud SQL Connector</td></tr>
   </table>
   </div>
+  <p class="note">A planilha de metas é compartilhada com o e-mail da service account, que lê pela Sheets API. Ou seja, uma única identidade acessa as três fontes e os destinos.</p>
 </section>
 
-<section>
-  <h2>Regras de qualidade de dados</h2>
-  <div class="duas">
+<section id="ingestao">
+  <h2>4. Ingestão (Python)</h2>
+  <div class="tabela">
+  <table>
+    <tr><th>Script</th><th>Fonte</th><th>Como conecta</th></tr>
+    <tr><td><code>extract_api.py</code></td><td>API SGS do Banco Central: cotação PTAX do dólar</td><td><code>requests</code>, com 3 tentativas em caso de falha</td></tr>
+    <tr><td><code>extract_sql.py</code></td><td>Cloud SQL: tabelas <code>clientes</code> e <code>pedidos</code></td><td>Cloud SQL Python Connector (<code>pg8000</code>), autenticado pela service account, sem liberar IP</td></tr>
+    <tr><td><code>extract_sheets.py</code></td><td>Google Sheets: metas mensais por categoria</td><td><code>gspread</code> com a chave da service account</td></tr>
+  </table>
+  </div>
+  <p>Os três gravam no bucket no mesmo formato, pela função comum <code>salvar_ndjson</code>:</p>
+  <pre><code>gs://&lt;bucket&gt;/raw/&lt;fonte&gt;/data_carga=AAAA-MM-DD/dados.json   (NDJSON)</code></pre>
+  <p class="note">Uma pasta por dia de carga guarda o histórico e permite reprocessar as camadas sem consultar a fonte de novo. Se uma extração vier vazia, o script falha de propósito, para não seguir com dado incompleto.</p>
+</section>
+
+<section id="camadas">
+  <h2>5. Data lake e camadas medalhão</h2>
+  <div class="tabela">
+  <table>
+    <tr><th>Camada</th><th>Onde</th><th>O que faz</th><th>Tabelas</th><th class="n">Linhas</th></tr>
+    <tr><td><b>Raw</b></td><td>Cloud Storage</td><td>Cópia fiel do que a fonte entregou</td><td><code>raw/&lt;fonte&gt;/data_carga=…/</code></td><td class="n">—</td></tr>
+    <tr><td><b>Bronze</b></td><td>BigQuery<br><code>01_bronze.sql</code></td><td>Tabelas externas lendo o bucket, sem transformar; a pasta <code>data_carga</code> vira coluna (partição Hive)</td><td><code>api_ptax</code>, <code>sql_clientes</code>, <code>sql_pedidos</code>, <code>sheets_metas</code></td><td class="n">11.712</td></tr>
+    <tr><td rowspan="4"><b>Silver</b></td><td rowspan="4">BigQuery<br><code>02_silver.sql</code></td><td rowspan="4">Tipagem, padronização, deduplicação e regras de qualidade</td><td><code>pedidos</code></td><td class="n">5.261</td></tr>
+    <tr><td><code>clientes</code></td><td class="n">300</td></tr>
+    <tr><td><code>cotacao_dolar</code> (um valor por dia)</td><td class="n">353</td></tr>
+    <tr><td><code>metas</code></td><td class="n">55</td></tr>
+    <tr><td rowspan="2"><b>Gold</b></td><td rowspan="2">BigQuery<br><code>03_gold.sql</code></td><td rowspan="2">Regras de negócio, pronto para análise</td><td><code>vendas_diarias</code>: receita em US$ e R$ por dia, categoria e país</td><td class="n">3.588</td></tr>
+    <tr><td><code>meta_vs_realizado</code>: meta, realizado e % por mês e categoria</td><td class="n">55</td></tr>
+  </table>
+  </div>
+  <p class="note"><code>run_sql.py</code> executa cada arquivo <code>.sql</code> no BigQuery, trocando <code>__PROJECT__</code> e <code>__BUCKET__</code> pelos valores do ambiente. As tabelas são recriadas a cada execução (<code>CREATE OR REPLACE</code>), então rodar de novo não duplica dados.</p>
+</section>
+
+<section id="qualidade">
+  <h2>6. Regras de qualidade de dados</h2>
+  <div class="grid2">
     <div>
-      <h3>Padronização e limpeza</h3>
-      <ul>
-        <li>Categorias digitadas de formas diferentes (<code> eletrônicos</code>, <code>ELETRÔNICOS </code>) viram um único valor (<code>Eletrônicos</code>).</li>
-        <li>Pedidos sem data ou com valor zero/negativo são descartados.</li>
-        <li>Se o mesmo registro chega em mais de uma carga, vale a mais recente.</li>
-        <li>Só pedidos com status <em>pago</em> entram na receita.</li>
+      <h3>Pedidos, clientes e metas</h3>
+      <ul class="lst">
+        <li>Categorias com espaço ou caixa diferente (<code> eletrônicos</code>, <code>ELETRÔNICOS </code>) viram um valor só (<code>Eletrônicos</code>).</li>
+        <li>Pedidos sem data ou com valor zero ou negativo são descartados.</li>
+        <li>Mesmo registro em mais de uma carga: vale a mais recente (<code>QUALIFY ROW_NUMBER()</code>).</li>
+        <li>Só pedidos com status <i>pago</i> entram na receita.</li>
+        <li>Metas: vale a carga mais recente da planilha.</li>
       </ul>
     </div>
     <div>
       <h3>Câmbio</h3>
-      <ul>
-        <li>O Banco Central não publica cotação em fim de semana e feriado. O pipeline monta um calendário completo e esses dias herdam a cotação do último dia útil (113 dias no período).</li>
-        <li>As datas da API vêm como texto <code>dd/mm/aaaa</code> e são convertidas explicitamente, para não haver troca de dia e mês.</li>
-        <li>Metas: vale sempre a versão mais recente da planilha; uma meta apagada lá deixa de existir aqui.</li>
+      <ul class="lst">
+        <li>Calendário completo gerado no SQL; fim de semana e feriado herdam a cotação do último dia útil (<code>LAST_VALUE … IGNORE NULLS</code>).</li>
+        <li>A bronze da API tem schema explícito em texto: a detecção automática lia <code>dd/mm/aaaa</code> como data e podia trocar dia e mês. A conversão é feita na silver, com formato explícito.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section>
-  <h2>Orquestração</h2>
-  <p>Cada etapa é um job no GitHub Actions. Os três extratores rodam em paralelo; bronze, silver e gold só começam quando a etapa anterior termina com sucesso. Se uma etapa falha, as seguintes não rodam e o erro fica registrado na execução.</p>
-  <figure style="margin:0">
-    <div class="figura escura"><img alt="Grafo de execução do pipeline no GitHub Actions, com os 6 jobs concluídos com sucesso" src="data:image/png;base64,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+ruSk5M1bNhQ/epXv9Jf/vIXSTqvBy5efIeuueYaZWVl6e2339agQYM1efIk3XnnMq1c+eem7cbHx2vHjp365pt9uu66azV16lTt35+qdevW6bPPPpMkjRo1SrNnz9K3336rzZtTtGjRbZo+fbrS09OVkpKiX/7yl5o9e7by8/OVkrKlw8cEdFZgYKCOZh694DIX0y/pd87R7+bOnaNJkxKVnn5In332qa666ioZjRdeb+/evbriiis0YsQIvfPOepnNZsXGxqqgoEBff71Xd965TOPGjdNXX32ltLQ0LViwQAsW3KQTJ040baN///565531+uCDD9qtEegubfU7f39/1dTUqLq6mn73Ez2p3w0bNky3375IHh4e+uSTT2SxlGrWrJny8PBoWmbRots6dC13bvlFSkiYoMzMTH355WZNnJigkSNHEgahR/Hz81NsbKxi74lt8fgMR3wf7k36XIhZcvisfCI95eFff+gnU+obdr/JgQqb0vmmnZg4UWazWRs3btRHH30sSYqLi1N0dJSGDBmiDRs2KD4+TgkJCRo1apQKCgr0/vsbZLFYdOrUKdntdtXW1rYYvWi327V9+3ZlZGRIktLT05Went70eVRUlObOnSuzOViTJiUqJCREW7du1YsvviRJSklJkRom0Wht+61p/MVfkr7+eq9GjBipfv1CFBR07pxkZR3Xf//3/8hms+nMmTO6++7fKC4urt1zhL5twIABUsOv8o2vKyoq9MLzLzi4MvxUV/fLRoWFhXruued1+vRpZWcf17/927/p8sujFRZW/+D95j0wLCxM48aNU0lJif72t5d17Ngxff75F3J3d1di4kRdccUVqq6uv83p2LEsrVq1SjabTbGxsRo1aqRiYmK0adMm5ebmKiYmRomJE1VUVKT16/+pkJAQjRs3TqdPn9bLL7+i06dPy2AwNIx0GkOIiS4zdOhQeXt768cff7zgcvTLrtNd/U6SCgoK9fTTz8jDw+OCEyAeOnRYp08XqF+/foqNHajIyEgFBwdr795vZDabNXToUGVkZOqvf31RNptNISEhmj9/vkaNGqkzZ0okSceOHSPAhFNpq995enpq0uRJSjuYpqqqKg0dOpR+10W6ut+NGjVS/v7++vzzz5sGt9TV1enmm/9Fkjp1Lde4fFzcYBUXF+uVV1bp2LFj2rt3r1asWKHg4KA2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"></div>
-    <figcaption>Execução real no GitHub Actions em 01/12/2026: os 6 jobs concluídos, com duração de 15 a 22 segundos cada.</figcaption>
+<section id="orquestracao">
+  <h2>7. Orquestração (GitHub Actions)</h2>
+  <p>O workflow <code>.github/workflows/pipeline.yml</code> tem 6 jobs. Cada job roda numa máquina Linux nova, baixa o código do repositório, autentica no Google Cloud com a chave guardada em GitHub Secrets (action composta <code>.github/actions/setup</code>) e executa uma etapa.</p>
+  <h3>Como alguns rodam em paralelo e outros esperam</h3>
+  <p>Pela chave <code>needs</code> de cada job:</p>
+  <pre><code>extract_api:      # sem "needs": começa assim que o workflow é disparado
+extract_sql:      # idem, em paralelo com os outros dois
+extract_sheets:   # idem
+bronze:
+  needs: [extract_api, extract_sql, extract_sheets]   # espera os 3 terminarem com sucesso
+silver:
+  needs: bronze
+gold:
+  needs: silver</code></pre>
+  <ul class="lst">
+    <li>Os 3 extratores não dependem um do outro, então começam juntos, cada um na sua máquina.</li>
+    <li>O <code>bronze</code> só começa quando os 3 terminam. Se algum falhar, o <code>bronze</code> e os seguintes não rodam e o erro fica registrado.</li>
+    <li><code>silver</code> e <code>gold</code> seguem em fila, cada um esperando o anterior.</li>
+  </ul>
+  <figure>
+    <div class="figura escura"><img alt="Grafo de execução do pipeline no GitHub Actions: os 3 extratores em paralelo, seguidos de bronze, silver e gold" src="data:image/png;base64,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+ruSk5M1bNhQ/epXv9Jf/vIXSTqvBy5efIeuueYaZWVl6e2339agQYM1efIk3XnnMq1c+eem7cbHx2vHjp365pt9uu66azV16lTt35+qdevW6bPPPpMkjRo1SrNnz9K3336rzZtTtGjRbZo+fbrS09OVkpKiX/7yl5o9e7by8/OVkrKlw8cEdFZgYKCOZh694DIX0y/pd87R7+bOnaNJkxKVnn5In332qa666ioZjRdeb+/evbriiis0YsQIvfPOepnNZsXGxqqgoEBff71Xd965TOPGjdNXX32ltLQ0LViwQAsW3KQTJ040baN///565531+uCDD9qtEegubfU7f39/1dTUqLq6mn73Ez2p3w0bNky3375IHh4e+uSTT2SxlGrWrJny8PBoWmbRots6dC13bvlFSkiYoMzMTH355WZNnJigkSNHEgahR/Hz81NsbKxi74lt8fgMR3wf7k36XIhZcvisfCI95eFff+gnU+obdr/JgQqb0vmmnZg4UWazWRs3btRHH30sSYqLi1N0dJSGDBmiDRs2KD4+TgkJCRo1apQKCgr0/vsbZLFYdOrUKdntdtXW1rYYvWi327V9+3ZlZGRIktLT05Went70eVRUlObOnSuzOViTJiUqJCREW7du1YsvviRJSklJkRom0Wht+61p/MVfkr7+eq9GjBipfv1CFBR07pxkZR3Xf//3/8hms+nMmTO6++7fKC4urt1zhL5twIABUsOv8o2vKyoq9MLzLzi4MvxUV/fLRoWFhXruued1+vRpZWcf17/927/p8sujFRZW/+D95j0wLCxM48aNU0lJif72t5d17Ngxff75F3J3d1di4kRdccUVqq6uv83p2LEsrVq1SjabTbGxsRo1aqRiYmK0adMm5ebmKiYmRomJE1VUVKT16/+pkJAQjRs3TqdPn9bLL7+i06dPy2AwNIx0GkOIiS4zdOhQeXt768cff7zgcvTLrtNd/U6SCgoK9fTTz8jDw+OCEyAeOnRYp08XqF+/foqNHajIyEgFBwdr795vZDabNXToUGVkZOqvf31RNptNISEhmj9/vkaNGqkzZ0okSceOHSPAhFNpq995enpq0uRJSjuYpqqqKg0dOpR+10W6ut+NGjVS/v7++vzzz5sGt9TV1enmm/9Fkjp1Lde4fFzcYBUXF+uVV1bp2LFj2rt3r1asWKHg4KA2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"></div>
+    <figcaption>Execução real em 01/12/2026: os 3 extratores no mesmo bloco (paralelo) e as camadas em sequência.</figcaption>
   </figure>
-</section>
-
-<section>
-  <h2>Exemplo de resultado: novembro de 2026</h2>
-  <div class="tabela">
-  <table>
-    <thead><tr><th>Categoria</th><th style="text-align:right">Meta (R$)</th><th style="text-align:right">Realizado (R$)</th><th style="text-align:right">Atingimento</th><th>Status</th></tr></thead>
-    <tbody>
-      <tr><td>Eletrônicos</td><td class="n">388.000,00</td><td class="n">440.600,75</td><td class="n">113,6%</td><td><span class="tag ok">bateu</span></td></tr>
-      <tr><td>Esporte</td><td class="n">109.000,00</td><td class="n">129.259,07</td><td class="n">118,6%</td><td><span class="tag ok">bateu</span></td></tr>
-      <tr><td>Casa</td><td class="n">165.000,00</td><td class="n">155.146,91</td><td class="n">94,0%</td><td><span class="tag bad">não bateu</span></td></tr>
-      <tr><td>Moda</td><td class="n">100.000,00</td><td class="n">92.915,73</td><td class="n">92,9%</td><td><span class="tag bad">não bateu</span></td></tr>
-      <tr><td>Livros</td><td class="n">12.000,00</td><td class="n">11.031,50</td><td class="n">91,9%</td><td><span class="tag bad">não bateu</span></td></tr>
-    </tbody>
-  </table>
+  <div class="grid2">
+    <div>
+      <h3>Gatilhos</h3>
+      <ul class="lst">
+        <li><b>Manual:</b> Actions → <code>pipeline-vendas</code> → <i>Run workflow</i>.</li>
+        <li><b>Agendado:</b> o bloco <code>schedule</code> (cron <code>0 9 * * *</code>, 06h de Brasília) está pronto no workflow, comentado. Para ligar, basta descomentar.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Secrets e variáveis</h3>
+      <ul class="lst">
+        <li>Secrets: <code>GCP_SA_KEY</code> (JSON da service account) e <code>DB_PASS</code>.</li>
+        <li>Variáveis: <code>PROJECT_ID</code>, <code>REGION</code>, <code>BUCKET</code>, <code>SQL_INSTANCE</code>, <code>DB_NAME</code>, <code>DB_USER</code>, <code>SHEET_ID</code>.</li>
+      </ul>
+    </div>
   </div>
-  <p class="nota" style="margin-top:12px">No período completo (jan a nov/2026), a receita paga foi de US$ 1.078.069,79, ou R$ 5.622.665,43 convertidos pela PTAX de cada dia.</p>
 </section>
 
-<section>
-  <h2>Segurança e custo</h2>
-  <div class="duas">
+<section id="seguranca">
+  <h2>8. Segurança e custo</h2>
+  <div class="grid2">
     <div>
       <h3>Segurança</h3>
-      <ul>
-        <li>Uma service account dedicada, com só as permissões necessárias: gravar no Storage, criar tabelas e rodar consultas no BigQuery e conectar no Cloud SQL.</li>
-        <li>Senha do banco e chave da service account ficam em GitHub Secrets, nunca no código.</li>
-        <li>O banco não tem IP liberado: a conexão passa pelo conector oficial do Cloud SQL.</li>
+      <ul class="lst">
+        <li>Uma service account dedicada, só com os 4 papéis necessários.</li>
+        <li>Senha do banco e chave da service account ficam em GitHub Secrets e no <code>.env</code> local (fora do git), nunca no código.</li>
+        <li>O banco não tem IP liberado: a conexão passa pelo Cloud SQL Connector, autorizada pelo IAM.</li>
       </ul>
     </div>
     <div>
       <h3>Custo</h3>
-      <ul>
-        <li>Storage e BigQuery: o volume fica dentro da camada gratuita do Google Cloud.</li>
+      <ul class="lst">
+        <li>Cloud Storage e BigQuery: o volume fica dentro da camada gratuita.</li>
         <li>GitHub Actions: gratuito para repositório público.</li>
-        <li>Cloud SQL: é o único item que cobra por hora ligado. Fica desligado e só é ligado para demonstração.</li>
+        <li>Cloud SQL: único item cobrado por hora ligado. Fica desligado e só é ligado para executar.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section>
-  <h2>Como demonstrar</h2>
-  <ol>
-    <li>Ligar a instância do Cloud SQL (leva cerca de 1 a 2 minutos).</li>
-    <li>No GitHub, abrir <strong>Actions → pipeline-vendas → Run workflow</strong>.</li>
-    <li>Acompanhar o grafo: os jobs ficam verdes conforme terminam (cerca de 1,5 minuto no total).</li>
+<section id="executar">
+  <h2>9. Como executar</h2>
+  <ol class="passos">
+    <li>Ligar a instância do Cloud SQL (cerca de 1 a 2 minutos).</li>
+    <li>No GitHub, abrir <b>Actions → pipeline-vendas → Run workflow</b>.</li>
+    <li>Acompanhar o grafo: os jobs ficam verdes conforme terminam.</li>
     <li>Consultar as tabelas <code>gold</code> no BigQuery.</li>
     <li>Desligar a instância do Cloud SQL.</li>
   </ol>
-  <p class="nota">O agendamento diário já está escrito no workflow, comentado. Em produção, basta ativá-lo.</p>
+  <p class="note">Localmente: <code>python pipeline.py</code> roda as 6 etapas em sequência, com as variáveis no <code>.env</code> (modelo em <code>.env.example</code>).</p>
 </section>
 
-<section>
-  <h2>Próximos passos para produção</h2>
+<section id="repositorio">
+  <h2>10. Estrutura do repositório</h2>
+  <pre><code>.github/workflows/pipeline.yml   jobs, dependências e gatilhos
+.github/actions/setup/           autenticação no GCP + Python (reutilizado pelos jobs)
+src/comum.py                     configuração, gravação no data lake e conexão no Cloud SQL
+src/extract_*.py                 extração das 3 fontes
+src/run_sql.py                   executa um arquivo .sql no BigQuery
+sql/01_bronze.sql … 03_gold.sql  modelagem das camadas
+seed/                            geração dos dados de exemplo (pedidos e metas)
+pipeline.py                      roda tudo em sequência localmente
+docs/                            diagramas, grafo e esta documentação</code></pre>
+</section>
+
+<section id="negocio">
+  <h2>11. Caso de negócio: conversão de câmbio</h2>
+  <p><b>A pergunta:</b> o time comercial bateu a meta do mês em cada categoria?</p>
+  <p>A loja vende em <b>dólar</b> (os pedidos no Cloud SQL têm <code>valor_usd</code>), mas as <b>metas do comercial são em reais</b> (planilha). Para comparar as duas coisas, cada venda precisa ser convertida para reais.</p>
+
+  <h3>Onde o dólar entra no pipeline</h3>
+  <ol class="passos">
+    <li><code>extract_api.py</code> busca a cotação oficial do dólar (PTAX de venda) de cada dia na API do Banco Central.</li>
+    <li>A silver <code>cotacao_dolar</code> tem um valor para cada dia do ano. Em fim de semana e feriado, quando o Banco Central não publica, vale a cotação do último dia útil.</li>
+    <li>A gold <code>vendas_diarias</code> converte cada pedido pago pela cotação <b>do dia em que o pedido foi feito</b>:</li>
+  </ol>
+  <pre><code>SUM(p.valor_usd * cd.ptax_venda) AS receita_brl   -- junção: cd.dia = p.data_pedido</code></pre>
+  <ol class="passos" start="4">
+    <li>A gold <code>meta_vs_realizado</code> soma a receita em R$ por mês e categoria e compara com a meta.</li>
+  </ol>
+
+  <h3>E se usasse uma cotação fixa?</h3>
+  <p>Um atalho comum é converter tudo por uma cotação só, por exemplo a do primeiro dia útil do ano (02/01: R$ 5,44). Mas o dólar não fica parado:</p>
+  <figure>
+    <div class="figura grafico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Dólar do dia (PTAX) x cotação fixa de 02/01, em 2026</title>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="58" y="28" font-size="16" font-weight="600" fill="#191919">Dólar do dia × cotação fixa (2026)</text>
+<text x="58" y="47" font-size="12.5" fill="#666666">R$ por US$ 1 · a área colorida é o erro de converter todas as vendas pela cotação de 02/01</text>
+<line x1="58" y1="64" x2="80" y2="64" stroke="#257de0" stroke-width="2.5"/>
+<text x="86" y="68" font-size="12" fill="#191919">Dólar do dia (PTAX, Banco Central)</text>
+<line x1="308" y1="64" x2="330" y2="64" stroke="#666666" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="336" y="68" font-size="12" fill="#191919">Cotação fixa de 02/01 (R$ 5,44)</text>
+<line x1="58" y1="313.2" x2="872" y2="313.2" stroke="#e6e6e6" stroke-width="1"/>
+<text x="50" y="317.2" font-size="11.5" fill="#666666" text-anchor="end">5,00</text>
+<line x1="58" y1="270.5" x2="872" y2="270.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="50" y="274.5" font-size="11.5" fill="#666666" text-anchor="end">5,20</text>
+<line x1="58" y1="227.7" x2="872" y2="227.7" stroke="#e6e6e6" stroke-width="1"/>
+<text x="50" y="231.7" font-size="11.5" fill="#666666" text-anchor="end">5,40</text>
+<line x1="58" y1="184.9" x2="872" y2="184.9" stroke="#e6e6e6" stroke-width="1"/>
+<text x="50" y="188.9" font-size="11.5" fill="#666666" text-anchor="end">5,60</text>
+<line x1="58" y1="142.2" x2="872" y2="142.2" stroke="#e6e6e6" stroke-width="1"/>
+<text x="50" y="146.2" font-size="11.5" fill="#666666" text-anchor="end">5,80</text>
+<line x1="58" y1="99.4" x2="872" y2="99.4" stroke="#e6e6e6" stroke-width="1"/>
+<text x="50" y="103.4" font-size="11.5" fill="#666666" text-anchor="end">6,00</text>
+<line x1="58.0" y1="356" x2="58.0" y2="361" stroke="#bbbbbb"/>
+<text x="92.2" y="376" font-size="11.5" fill="#666666" text-anchor="middle">jan</text>
+<line x1="133.8" y1="356" x2="133.8" y2="361" stroke="#bbbbbb"/>
+<text x="168.0" y="376" font-size="11.5" fill="#666666" text-anchor="middle">fev</text>
+<line x1="202.2" y1="356" x2="202.2" y2="361" stroke="#bbbbbb"/>
+<text x="236.4" y="376" font-size="11.5" fill="#666666" text-anchor="middle">mar</text>
+<line x1="278.0" y1="356" x2="278.0" y2="361" stroke="#bbbbbb"/>
+<text x="312.2" y="376" font-size="11.5" fill="#666666" text-anchor="middle">abr</text>
+<line x1="351.3" y1="356" x2="351.3" y2="361" stroke="#bbbbbb"/>
+<text x="385.6" y="376" font-size="11.5" fill="#666666" text-anchor="middle">mai</text>
+<line x1="427.1" y1="356" x2="427.1" y2="361" stroke="#bbbbbb"/>
+<text x="461.3" y="376" font-size="11.5" fill="#666666" text-anchor="middle">jun</text>
+<line x1="500.4" y1="356" x2="500.4" y2="361" stroke="#bbbbbb"/>
+<text x="534.7" y="376" font-size="11.5" fill="#666666" text-anchor="middle">jul</text>
+<line x1="576.2" y1="356" x2="576.2" y2="361" stroke="#bbbbbb"/>
+<text x="610.4" y="376" font-size="11.5" fill="#666666" text-anchor="middle">ago</text>
+<line x1="652.0" y1="356" x2="652.0" y2="361" stroke="#bbbbbb"/>
+<text x="686.2" y="376" font-size="11.5" fill="#666666" text-anchor="middle">set</text>
+<line x1="725.3" y1="356" x2="725.3" y2="361" stroke="#bbbbbb"/>
+<text x="759.6" y="376" font-size="11.5" fill="#666666" text-anchor="middle">out</text>
+<line x1="801.1" y1="356" x2="801.1" y2="361" stroke="#bbbbbb"/>
+<text x="835.3" y="376" font-size="11.5" fill="#666666" text-anchor="middle">nov</text>
+<line x1="58" y1="356" x2="872" y2="356" stroke="#bbbbbb"/>
+<polygon points="67.8,220.2 70.2,232.0 72.7,230.3 75.1,230.7 77.6,234.0 80.0,234.0 82.4,234.0 84.9,232.8 87.3,232.7 89.8,232.1 92.2,231.0 94.7,232.0 97.1,232.0 99.6,232.0 102.0,235.1 104.4,232.2 106.9,241.2 109.3,246.6 111.8,251.7 114.2,251.7 116.7,251.7 119.1,254.2 121.6,262.1 124.0,273.9 126.4,271.4 128.9,264.0 131.3,264.0 133.8,264.0 136.2,257.9 138.7,265.4 141.1,262.8 143.6,258.1 146.0,263.2 148.4,263.2 150.9,263.2 153.3,271.7 155.8,270.0 158.2,274.0 160.7,277.4 163.1,264.3 165.6,264.3 168.0,264.3 170.4,264.3 172.9,264.3 175.3,263.0 177.8,265.0 180.2,270.3 182.7,270.3 185.1,270.3 187.6,278.3 190.0,277.3 192.4,282.4 194.9,283.7 197.3,281.3 199.8,281.3 202.2,281.3 204.7,270.4 207.1,251.9 209.6,268.5 212.0,260.9 214.4,251.7 216.9,251.7 219.3,251.7 221.8,267.5 224.2,278.5 226.7,279.1 229.1,269.4 231.6,258.9 234.0,258.9 236.4,258.9 238.9,256.6 241.3,270.0 243.8,268.1 246.2,257.9 248.7,253.4 251.1,253.4 253.6,253.4 256.0,261.1 258.4,257.7 260.9,264.6 263.3,263.9 265.8,262.4 268.2,262.4 270.7,262.4 273.1,262.9 275.6,266.3 278.0,278.9 280.4,277.8 282.9,277.8 285.3,277.8 287.8,277.8 290.2,280.5 292.7,278.5 295.1,294.0 297.6,295.7 300.0,308.3 302.4,308.3 304.9,308.3 307.3,308.0 309.8,317.4 312.2,314.8 314.7,313.1 317.1,319.8 319.6,319.8 322.0,319.8 324.4,316.6 326.9,316.6 329.3,320.7 331.8,323.1 334.2,311.5 336.7,311.5 339.1,311.5 341.6,319.6 344.0,315.8 346.4,313.6 348.9,315.7 351.3,315.7 353.8,315.7 356.2,315.7 358.7,322.1 361.1,329.4 363.6,328.8 366.0,331.0 368.4,334.6 370.9,334.6 373.3,334.6 375.8,335.2 378.2,335.1 380.7,332.1 383.1,317.3 385.6,299.2 388.0,299.2 390.4,299.2 392.9,311.2 395.3,305.1 397.8,306.8 400.2,311.6 402.7,310.2 405.1,310.2 407.6,310.2 410.0,311.7 412.4,308.7 414.9,300.8 417.3,302.2 419.8,301.1 422.2,301.1 424.7,301.1 427.1,306.8 429.6,309.8 432.0,304.4 434.4,304.4 436.9,286.6 439.3,286.6 441.8,286.6 444.2,277.0 446.7,277.0 449.1,275.5 451.6,281.6 454.0,295.5 456.4,295.5 458.9,295.5 461.3,304.0 463.8,296.6 466.2,299.5 468.7,278.7 471.1,282.4 473.6,282.4 476.0,282.4 478.4,283.4 480.9,276.0 483.3,268.4 485.8,272.8 488.2,277.0 490.7,277.0 493.1,277.0 495.6,276.5 498.0,275.5 500.4,271.5 502.9,271.6 505.3,276.5 507.8,276.5 510.2,276.5 512.7,277.5 515.1,282.1 517.6,280.0 520.0,284.8 522.4,290.0 524.9,290.0 527.3,290.0 529.8,287.9 532.2,297.4 534.7,297.7 537.1,292.4 539.6,288.1 542.0,288.1 544.4,288.1 546.9,294.1 549.3,296.6 551.8,299.6 554.2,296.0 556.7,299.0 559.1,299.0 561.6,299.0 564.0,291.7 566.4,288.1 568.9,287.2 571.3,297.4 573.8,296.7 576.2,296.7 578.7,296.7 581.1,297.8 583.6,290.7 586.0,288.6 588.4,291.5 590.9,293.8 593.3,293.8 595.8,293.8 598.2,292.6 600.7,285.8 603.1,278.2 605.6,273.5 608.0,265.4 610.4,265.4 612.9,265.4 615.3,270.2 617.8,269.5 620.2,276.6 622.7,273.4 625.1,278.5 627.6,278.5 630.0,278.5 632.4,280.9 634.9,281.4 637.3,278.9 639.8,278.1 642.2,270.4 644.7,270.4 647.1,270.4 649.6,274.4 652.0,279.7 654.4,286.0 656.9,292.7 659.3,286.4 661.8,286.4 664.2,286.4 666.7,286.4 669.1,294.9 671.6,292.3 674.0,288.7 676.4,293.6 678.9,293.6 681.3,293.6 683.8,277.0 686.2,281.4 688.7,280.6 691.1,280.7 693.6,279.5 696.0,279.5 698.4,279.5 700.9,289.3 703.3,288.4 705.8,283.0 708.2,274.8 710.7,270.7 713.1,270.7 715.6,270.7 718.0,267.6 720.4,266.1 722.9,274.5 725.3,268.8 727.8,265.4 730.2,265.4 732.7,265.4 735.1,316.2 737.6,319.7 740.0,314.6 742.4,310.7 744.9,315.5 747.3,315.5 749.8,315.5 752.2,315.5 754.7,311.2 757.1,303.8 759.6,302.1 762.0,295.6 764.4,295.6 766.9,295.6 769.3,301.2 771.8,310.2 774.2,307.3 776.7,305.0 779.1,305.2 781.6,305.2 784.0,305.2 784.0,219.7 67.8,219.7" fill="#f47230" fill-opacity="0.22"/>
+<polygon points="788.9,241.7 791.3,240.1 793.8,233.2 796.2,223.2 798.7,223.2 801.1,223.2 803.6,223.2 803.6,219.7 788.9,219.7" fill="#f47230" fill-opacity="0.22"/>
+<polygon points="58.0,205.8 58.0,219.7 58.0,219.7" fill="#6a4ce2" fill-opacity="0.22"/>
+<polygon points="786.4,206.2 786.4,219.7 786.4,219.7" fill="#6a4ce2" fill-opacity="0.22"/>
+<polygon points="806.0,207.7 808.4,211.1 810.9,214.4 813.3,206.0 815.8,206.0 818.2,206.0 820.7,203.2 823.1,188.3 825.6,193.3 828.0,181.9 830.4,173.8 832.9,173.8 835.3,173.8 837.8,156.6 840.2,145.3 842.7,140.0 845.1,123.1 847.6,123.1 850.0,123.1 852.4,123.1 854.9,105.6 857.3,129.9 859.8,124.5 862.2,154.0 864.7,197.1 867.1,197.1 869.6,197.1 872.0,195.6 872.0,219.7 806.0,219.7" fill="#6a4ce2" fill-opacity="0.22"/>
+<line x1="58" y1="219.7" x2="872" y2="219.7" stroke="#666666" stroke-width="2" stroke-dasharray="5 4"/>
+<polyline points="58.0,205.8 60.4,219.7 62.9,219.7 65.3,219.7 67.8,220.2 70.2,232.0 72.7,230.3 75.1,230.7 77.6,234.0 80.0,234.0 82.4,234.0 84.9,232.8 87.3,232.7 89.8,232.1 92.2,231.0 94.7,232.0 97.1,232.0 99.6,232.0 102.0,235.1 104.4,232.2 106.9,241.2 109.3,246.6 111.8,251.7 114.2,251.7 116.7,251.7 119.1,254.2 121.6,262.1 124.0,273.9 126.4,271.4 128.9,264.0 131.3,264.0 133.8,264.0 136.2,257.9 138.7,265.4 141.1,262.8 143.6,258.1 146.0,263.2 148.4,263.2 150.9,263.2 153.3,271.7 155.8,270.0 158.2,274.0 160.7,277.4 163.1,264.3 165.6,264.3 168.0,264.3 170.4,264.3 172.9,264.3 175.3,263.0 177.8,265.0 180.2,270.3 182.7,270.3 185.1,270.3 187.6,278.3 190.0,277.3 192.4,282.4 194.9,283.7 197.3,281.3 199.8,281.3 202.2,281.3 204.7,270.4 207.1,251.9 209.6,268.5 212.0,260.9 214.4,251.7 216.9,251.7 219.3,251.7 221.8,267.5 224.2,278.5 226.7,279.1 229.1,269.4 231.6,258.9 234.0,258.9 236.4,258.9 238.9,256.6 241.3,270.0 243.8,268.1 246.2,257.9 248.7,253.4 251.1,253.4 253.6,253.4 256.0,261.1 258.4,257.7 260.9,264.6 263.3,263.9 265.8,262.4 268.2,262.4 270.7,262.4 273.1,262.9 275.6,266.3 278.0,278.9 280.4,277.8 282.9,277.8 285.3,277.8 287.8,277.8 290.2,280.5 292.7,278.5 295.1,294.0 297.6,295.7 300.0,308.3 302.4,308.3 304.9,308.3 307.3,308.0 309.8,317.4 312.2,314.8 314.7,313.1 317.1,319.8 319.6,319.8 322.0,319.8 324.4,316.6 326.9,316.6 329.3,320.7 331.8,323.1 334.2,311.5 336.7,311.5 339.1,311.5 341.6,319.6 344.0,315.8 346.4,313.6 348.9,315.7 351.3,315.7 353.8,315.7 356.2,315.7 358.7,322.1 361.1,329.4 363.6,328.8 366.0,331.0 368.4,334.6 370.9,334.6 373.3,334.6 375.8,335.2 378.2,335.1 380.7,332.1 383.1,317.3 385.6,299.2 388.0,299.2 390.4,299.2 392.9,311.2 395.3,305.1 397.8,306.8 400.2,311.6 402.7,310.2 405.1,310.2 407.6,310.2 410.0,311.7 412.4,308.7 414.9,300.8 417.3,302.2 419.8,301.1 422.2,301.1 424.7,301.1 427.1,306.8 429.6,309.8 432.0,304.4 434.4,304.4 436.9,286.6 439.3,286.6 441.8,286.6 444.2,277.0 446.7,277.0 449.1,275.5 451.6,281.6 454.0,295.5 456.4,295.5 458.9,295.5 461.3,304.0 463.8,296.6 466.2,299.5 468.7,278.7 471.1,282.4 473.6,282.4 476.0,282.4 478.4,283.4 480.9,276.0 483.3,268.4 485.8,272.8 488.2,277.0 490.7,277.0 493.1,277.0 495.6,276.5 498.0,275.5 500.4,271.5 502.9,271.6 505.3,276.5 507.8,276.5 510.2,276.5 512.7,277.5 515.1,282.1 517.6,280.0 520.0,284.8 522.4,290.0 524.9,290.0 527.3,290.0 529.8,287.9 532.2,297.4 534.7,297.7 537.1,292.4 539.6,288.1 542.0,288.1 544.4,288.1 546.9,294.1 549.3,296.6 551.8,299.6 554.2,296.0 556.7,299.0 559.1,299.0 561.6,299.0 564.0,291.7 566.4,288.1 568.9,287.2 571.3,297.4 573.8,296.7 576.2,296.7 578.7,296.7 581.1,297.8 583.6,290.7 586.0,288.6 588.4,291.5 590.9,293.8 593.3,293.8 595.8,293.8 598.2,292.6 600.7,285.8 603.1,278.2 605.6,273.5 608.0,265.4 610.4,265.4 612.9,265.4 615.3,270.2 617.8,269.5 620.2,276.6 622.7,273.4 625.1,278.5 627.6,278.5 630.0,278.5 632.4,280.9 634.9,281.4 637.3,278.9 639.8,278.1 642.2,270.4 644.7,270.4 647.1,270.4 649.6,274.4 652.0,279.7 654.4,286.0 656.9,292.7 659.3,286.4 661.8,286.4 664.2,286.4 666.7,286.4 669.1,294.9 671.6,292.3 674.0,288.7 676.4,293.6 678.9,293.6 681.3,293.6 683.8,277.0 686.2,281.4 688.7,280.6 691.1,280.7 693.6,279.5 696.0,279.5 698.4,279.5 700.9,289.3 703.3,288.4 705.8,283.0 708.2,274.8 710.7,270.7 713.1,270.7 715.6,270.7 718.0,267.6 720.4,266.1 722.9,274.5 725.3,268.8 727.8,265.4 730.2,265.4 732.7,265.4 735.1,316.2 737.6,319.7 740.0,314.6 742.4,310.7 744.9,315.5 747.3,315.5 749.8,315.5 752.2,315.5 754.7,311.2 757.1,303.8 759.6,302.1 762.0,295.6 764.4,295.6 766.9,295.6 769.3,301.2 771.8,310.2 774.2,307.3 776.7,305.0 779.1,305.2 781.6,305.2 784.0,305.2 786.4,206.2 788.9,241.7 791.3,240.1 793.8,233.2 796.2,223.2 798.7,223.2 801.1,223.2 803.6,223.2 806.0,207.7 808.4,211.1 810.9,214.4 813.3,206.0 815.8,206.0 818.2,206.0 820.7,203.2 823.1,188.3 825.6,193.3 828.0,181.9 830.4,173.8 832.9,173.8 835.3,173.8 837.8,156.6 840.2,145.3 842.7,140.0 845.1,123.1 847.6,123.1 850.0,123.1 852.4,123.1 854.9,105.6 857.3,129.9 859.8,124.5 862.2,154.0 864.7,197.1 867.1,197.1 869.6,197.1 872.0,195.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="375.8" cy="335.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="375.8" y="357.2" font-size="12" font-weight="600" fill="#191919" text-anchor="middle">11/05: R$ 4,90</text>
+<circle cx="854.9" cy="105.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="846.9" y="93.6" font-size="12" font-weight="600" fill="#191919" text-anchor="end">23/11: R$ 5,97</text>
+<text x="473.6" y="236.2" font-size="12" fill="#191919" text-anchor="middle"><tspan font-weight="600">fev a out:</tspan> fixa acima do real → receita inflada</text>
+<text x="796.2" y="146.4" font-size="12" fill="#191919" text-anchor="end"><tspan font-weight="600">nov:</tspan> fixa abaixo do real → receita subestimada</text>
+</svg></div>
+  </figure>
+  <p>O erro aparece todo mês, e não sempre para o mesmo lado:</p>
   <div class="tabela">
   <table>
-    <thead><tr><th>Hoje (simplificado)</th><th>Em produção</th></tr></thead>
-    <tbody>
-      <tr><td>Chave JSON da service account no GitHub Secrets</td><td>Workload Identity Federation, sem chave armazenada</td></tr>
-      <tr><td>Carga completa a cada execução</td><td>Carga incremental pela data de atualização do registro</td></tr>
-      <tr><td>Disparo manual</td><td>Agendamento diário (já preparado no workflow)</td></tr>
-      <tr><td>GitHub Actions como orquestrador</td><td>Cloud Composer (Airflow) ou Cloud Workflows, se o número de dependências crescer</td></tr>
-      <tr><td>Consulta direta no BigQuery</td><td>Painel no Power BI ou Looker Studio sobre a camada gold</td></tr>
-    </tbody>
+    <tr><th>Mês (2026)</th><th class="n">Vendido (US$)</th><th class="n">Dólar médio</th><th class="n">Receita correta (R$)</th><th class="n">Com cotação fixa (R$)</th><th class="n">Erro (R$)</th></tr>
+    <tr><td>jan</td><td class="n">85.798,27</td><td class="n">5,35</td><td class="n">459.296,70</td><td class="n">466.502,35</td><td class="n">+7.205,65</td></tr>
+    <tr><td>fev</td><td class="n">87.253,95</td><td class="n">5,21</td><td class="n">454.127,64</td><td class="n">474.417,18</td><td class="n">+20.289,54</td></tr>
+    <tr><td>mar</td><td class="n">98.923,86</td><td class="n">5,24</td><td class="n">518.350,98</td><td class="n">537.868,81</td><td class="n">+19.517,83</td></tr>
+    <tr><td>abr</td><td class="n">93.704,15</td><td class="n">5,04</td><td class="n">471.904,06</td><td class="n">509.488,20</td><td class="n">+37.584,14</td></tr>
+    <tr><td>mai</td><td class="n">95.370,91</td><td class="n">4,99</td><td class="n">477.532,58</td><td class="n">518.550,71</td><td class="n">+41.018,13</td></tr>
+    <tr><td>jun</td><td class="n">102.931,52</td><td class="n">5,13</td><td class="n">527.873,43</td><td class="n">559.659,26</td><td class="n">+31.785,83</td></tr>
+    <tr><td>jul</td><td class="n">88.780,29</td><td class="n">5,11</td><td class="n">453.831,74</td><td class="n">482.716,19</td><td class="n">+28.884,45</td></tr>
+    <tr><td>ago</td><td class="n">98.524,74</td><td class="n">5,15</td><td class="n">507.795,57</td><td class="n">535.698,72</td><td class="n">+27.903,15</td></tr>
+    <tr><td>set</td><td class="n">88.603,52</td><td class="n">5,14</td><td class="n">455.879,71</td><td class="n">481.755,06</td><td class="n">+25.875,35</td></tr>
+    <tr><td>out</td><td class="n">91.361,66</td><td class="n">5,12</td><td class="n">467.119,06</td><td class="n">496.751,62</td><td class="n">+29.632,56</td></tr>
+    <tr><td>nov</td><td class="n">146.816,92</td><td class="n">5,65</td><td class="n">828.953,96</td><td class="n">798.272,96</td><td class="n">−30.681,00</td></tr>
+    <tr class="total"><td>total</td><td class="n">1.078.069,79</td><td class="n"></td><td class="n">5.622.665,43</td><td class="n">5.861.681,06</td><td class="n">+239.015,63</td></tr>
+  </table>
+  </div>
+  <p>De fevereiro a outubro, o dólar ficou abaixo de R$ 5,44 e a cotação fixa <b>infla</b> a receita. Em novembro, o dólar subiu e o erro se inverte: a receita fica <b>R$ 30,7 mil abaixo</b> do real.</p>
+
+  <h3>O erro muda a resposta</h3>
+  <p>Com a cotação fixa, 7 metas que <b>não</b> foram batidas aparecem como batidas:</p>
+  <div class="tabela">
+  <table>
+    <tr><th>Mês</th><th>Categoria</th><th class="n">Meta (R$)</th><th class="n">Dólar do dia (correto)</th><th class="n">Cotação fixa</th></tr>
+    <tr><td>jan</td><td>Moda</td><td class="n">56.000,00</td><td class="n">55.615,23 <span class="pill nao">não bateu</span></td><td class="n">56.450,86 <span class="pill ok">bateu</span></td></tr>
+    <tr><td>abr</td><td>Eletrônicos</td><td class="n">260.000,00</td><td class="n">256.449,61 <span class="pill nao">não bateu</span></td><td class="n">276.917,52 <span class="pill ok">bateu</span></td></tr>
+    <tr><td>abr</td><td>Moda</td><td class="n">60.000,00</td><td class="n">59.159,99 <span class="pill nao">não bateu</span></td><td class="n">63.776,18 <span class="pill ok">bateu</span></td></tr>
+    <tr><td>mai</td><td>Casa</td><td class="n">92.000,00</td><td class="n">87.827,89 <span class="pill nao">não bateu</span></td><td class="n">95.620,28 <span class="pill ok">bateu</span></td></tr>
+    <tr><td>jun</td><td>Casa</td><td class="n">86.000,00</td><td class="n">85.590,01 <span class="pill nao">não bateu</span></td><td class="n">90.708,43 <span class="pill ok">bateu</span></td></tr>
+    <tr><td>jul</td><td>Casa</td><td class="n">84.000,00</td><td class="n">83.409,39 <span class="pill nao">não bateu</span></td><td class="n">88.619,29 <span class="pill ok">bateu</span></td></tr>
+    <tr><td>out</td><td>Livros</td><td class="n">6.000,00</td><td class="n">5.706,42 <span class="pill nao">não bateu</span></td><td class="n">6.009,57 <span class="pill ok">bateu</span></td></tr>
+  </table>
+  </div>
+  <div class="tabela">
+  <table>
+    <tr><th></th><th class="n">Dólar do dia</th><th class="n">Cotação fixa</th></tr>
+    <tr><td>Receita de jan a nov (R$)</td><td class="n">5.622.665,43</td><td class="n">5.861.681,06</td></tr>
+    <tr><td>Metas batidas</td><td class="n"><b>22 de 55</b></td><td class="n">29 de 55</td></tr>
   </table>
   </div>
 </section>
 
-<footer>Stack: Google Cloud (Cloud SQL, Cloud Storage, BigQuery, IAM) · Python · SQL · Google Sheets API · GitHub Actions</footer>
+<p class="note" style="text-align:center;margin:24px 0 8px">Pipeline de Dados Cloud · Google Cloud · Python · SQL · GitHub Actions</p>
 
+</div>
 </main>
+
+<script>
+  // Destaca no menu a seção que está na tela
+  (function () {
+    var links = {};
+    document.querySelectorAll('aside nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    if (!('IntersectionObserver' in window)) return;
+    var atual = null;
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) {
+          if (atual) atual.classList.remove('ativo');
+          atual = links[e.target.id];
+          if (atual) {
+            atual.classList.add('ativo');
+            if (atual.scrollIntoView && window.innerWidth <= 1000) atual.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          }
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { obs.observe(s); });
+  })();
+</script>
 </body>
 </html>

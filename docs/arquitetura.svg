@@ -1,104 +1,311 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1320" width="1000" height="1320" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <title>Arquitetura do pipeline de dados</title>
   <defs>
-    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    <marker id="seta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0.8 L9,5 L0,9.2 z" fill="#6b7280"/>
     </marker>
+    <marker id="setaA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0.8 L9,5 L0,9.2 z" fill="#2088ff"/>
+    </marker>
+    <filter id="sombra" x="-5%" y="-5%" width="110%" height="125%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#111827" flood-opacity=".08"/>
+    </filter>
+
+    <!-- Ícones (24x24) -->
+    <symbol id="i-api" viewBox="0 0 24 24">
+      <rect x="1" y="1" width="22" height="22" rx="5" fill="#0e7490"/>
+      <path d="M9.5 6.5c-1.6 0-2 .8-2 2v1.6c0 .9-.5 1.4-1.4 1.4.9 0 1.4.5 1.4 1.4v1.6c0 1.2.4 2 2 2M14.5 6.5c1.6 0 2 .8 2 2v1.6c0 .9.5 1.4 1.4 1.4-.9 0-1.4.5-1.4 1.4v1.6c0 1.2-.4 2-2 2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-db" viewBox="0 0 24 24">
+      <path d="M4 5.5C4 3.6 7.6 2 12 2s8 1.6 8 3.5v13C20 20.4 16.4 22 12 22s-8-1.6-8-3.5z" fill="#4285f4"/>
+      <path d="M4 5.5C4 7.4 7.6 9 12 9s8-1.6 8-3.5M4 12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5" stroke="#fff" stroke-width="1.4" fill="none"/>
+    </symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24">
+      <path d="M5 1h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#188038"/>
+      <path d="M15 1v5h5" fill="#8ccf9e"/>
+      <rect x="6.5" y="10" width="11" height="9" fill="#fff"/>
+      <path d="M10.2 10v9M13.8 10v9M6.5 13h11M6.5 16h11" stroke="#188038" stroke-width="1.1"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="11" fill="#24292f"/>
+      <circle cx="8.5" cy="7" r="1.9" fill="#fff"/>
+      <circle cx="8.5" cy="17" r="1.9" fill="#fff"/>
+      <circle cx="15.5" cy="9.5" r="1.9" fill="#fff"/>
+      <path d="M8.5 8.9v6.2M15.5 11.4c0 2.6-3.2 2.4-6.2 4.2" stroke="#fff" stroke-width="1.5" fill="none"/>
+    </symbol>
+    <symbol id="i-actions" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="11" fill="#2088ff"/>
+      <path d="M9.5 7.2v9.6l7.4-4.8z" fill="#fff"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="none" stroke="#2088ff" stroke-width="2"/>
+      <path d="M10 7.8v8.4l6.4-4.2z" fill="#2088ff"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="none" stroke="#2088ff" stroke-width="2"/>
+      <path d="M12 6.5V12l3.8 2.4" stroke="#2088ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24">
+      <circle cx="8" cy="12" r="5.2" fill="none" stroke="#b7791f" stroke-width="2.4"/>
+      <path d="M13 12h9M18.5 12v3.6M21.5 12v2.6" stroke="#b7791f" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-py" viewBox="0 0 24 24">
+      <path d="M5 1h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#3776ab"/>
+      <path d="M15 1v5h5" fill="#9cc0e0"/>
+      <text x="11.5" y="17.5" font-size="8" font-weight="700" fill="#ffd43b" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">py</text>
+    </symbol>
+    <symbol id="i-bucket" viewBox="0 0 24 24">
+      <rect x="1" y="1" width="22" height="22" rx="5" fill="#4285f4"/>
+      <path d="M6 8h12l-1.6 10H7.6z" fill="#fff"/>
+      <ellipse cx="12" cy="8" rx="6" ry="1.6" fill="#aecbfa"/>
+    </symbol>
+    <symbol id="i-bq" viewBox="0 0 24 24">
+      <path d="M7 2h10l5 10-5 10H7L2 12z" fill="#4285f4"/>
+      <circle cx="11" cy="11" r="4.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+      <path d="M14 14l3.5 3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <path d="M9.5 12.5v-2M11 12.5V9.5M12.5 12.5v-1.5" stroke="#fff" stroke-width="1.2"/>
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24">
+      <path d="M7 19a5 5 0 0 1-.6-10A6.5 6.5 0 0 1 19 9.6 4.8 4.8 0 0 1 18 19z" fill="#4285f4"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <rect x="1" y="1" width="22" height="22" rx="5" fill="#c9a227"/>
+      <path d="M7 17v-4M11 17V8M15 17v-6M19 17V6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+
     <style>
-      .rotulo { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606a; }
-      .tit { font-size: 15px; font-weight: 600; fill: #1f2328; }
-      .sub { font-size: 12.5px; fill: #57606a; }
-      .mono { font-size: 12.5px; font-family: Consolas, Menlo, monospace; fill: #1f2328; }
-      .monosub { font-size: 11.5px; font-family: Consolas, Menlo, monospace; fill: #57606a; }
-      .lig { stroke: #57606a; stroke-width: 1.6; fill: none; marker-end: url(#seta); }
+      .faixa { font-size: 11px; font-weight: 700; letter-spacing: .08em; fill: #374151; }
+      .faixasub { font-size: 10.5px; fill: #6b7280; }
+      .tit { font-size: 14px; font-weight: 600; fill: #111827; }
+      .sub { font-size: 11.5px; fill: #4b5563; }
+      .mono { font-size: 12px; font-family: Consolas, Menlo, monospace; fill: #111827; }
+      .monop { font-size: 11px; font-family: Consolas, Menlo, monospace; fill: #4b5563; }
+      .pilltxt { font-size: 10.5px; font-weight: 600; fill: #4b5563; text-anchor: middle; }
+      .lig { stroke: #6b7280; stroke-width: 1.5; fill: none; marker-end: url(#seta); }
+      .exec { stroke: #2088ff; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; marker-end: url(#setaA); }
+      .job { font-size: 11.5px; font-family: Consolas, Menlo, monospace; fill: #0b4f9c; }
+      .needs { font-size: 10px; font-family: Consolas, Menlo, monospace; fill: #2088ff; }
     </style>
   </defs>
 
-  <rect width="1200" height="520" fill="#ffffff"/>
+  <rect width="1000" height="1320" fill="#ffffff"/>
 
-  <!-- Rótulos das colunas -->
-  <text class="rotulo" x="20" y="38">FONTES</text>
-  <text class="rotulo" x="290" y="38">INGESTÃO · PYTHON</text>
-  <text class="rotulo" x="540" y="38">DATA LAKE · CLOUD STORAGE</text>
-  <text class="rotulo" x="830" y="38">BIGQUERY · CAMADAS MEDALHÃO</text>
+  <!-- ===================== ORQUESTRAÇÃO (topo) ===================== -->
+  <rect x="10" y="10" width="980" height="170" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text class="faixa" x="26" y="38">CÓDIGO E</text>
+  <text class="faixa" x="26" y="52">ORQUESTRAÇÃO</text>
+  <text class="faixasub" x="26" y="70">GitHub</text>
 
-  <!-- Fontes -->
-  <g>
-    <rect x="20" y="56" width="210" height="84" rx="8" fill="#eef3fc" stroke="#4a6fd1" stroke-width="1.4"/>
-    <text class="tit" x="36" y="88">API Banco Central</text>
-    <text class="sub" x="36" y="110">PTAX do dólar (diária)</text>
-    <text class="sub" x="36" y="128">REST · JSON</text>
-
-    <rect x="20" y="166" width="210" height="84" rx="8" fill="#eef3fc" stroke="#4a6fd1" stroke-width="1.4"/>
-    <text class="tit" x="36" y="198">Cloud SQL (Postgres)</text>
-    <text class="sub" x="36" y="220">clientes e pedidos em USD</text>
-    <text class="sub" x="36" y="238">banco transacional</text>
-
-    <rect x="20" y="276" width="210" height="84" rx="8" fill="#eef3fc" stroke="#4a6fd1" stroke-width="1.4"/>
-    <text class="tit" x="36" y="308">Google Sheets</text>
-    <text class="sub" x="36" y="330">metas mensais em BRL</text>
-    <text class="sub" x="36" y="348">por categoria</text>
+  <g filter="url(#sombra)">
+    <rect x="130" y="28" width="250" height="134" rx="8" fill="#fff" stroke="#d0d7de"/>
+    <rect x="420" y="28" width="280" height="134" rx="8" fill="#fff" stroke="#2088ff" stroke-width="1.4"/>
+    <rect x="740" y="28" width="240" height="134" rx="8" fill="#fff" stroke="#d0d7de"/>
   </g>
+  <use href="#i-github" xlink:href="#i-github" x="144" y="40" width="26" height="26"/>
+  <text class="tit" x="180" y="58">Repositório GitHub</text>
+  <text class="sub" x="146" y="88">código versionado:</text>
+  <text class="monop" x="146" y="108">src/ (Python) · sql/ (BigQuery)</text>
+  <text class="monop" x="146" y="126">.github/workflows/pipeline.yml</text>
+  <text class="sub" x="146" y="148">a cada execução, o job baixa o código</text>
 
-  <!-- Ingestão -->
+  <use href="#i-actions" xlink:href="#i-actions" x="434" y="40" width="26" height="26"/>
+  <text class="tit" x="470" y="58">GitHub Actions</text>
+  <text class="sub" x="436" y="84">dispara o pipeline de dois jeitos:</text>
+  <use href="#i-play" xlink:href="#i-play" x="436" y="94" width="16" height="16"/>
+  <text class="sub" x="458" y="106"><tspan font-weight="600" fill="#111827">manual</tspan> · botão Run workflow</text>
+  <use href="#i-clock" xlink:href="#i-clock" x="436" y="116" width="16" height="16"/>
+  <text class="sub" x="458" y="128"><tspan font-weight="600" fill="#111827">agendado</tspan> · cron diário 06h (produção)</text>
+  <text class="sub" x="436" y="150">cada job roda numa máquina Linux nova</text>
+
+  <use href="#i-key" xlink:href="#i-key" x="754" y="40" width="26" height="26"/>
+  <text class="tit" x="790" y="58">GitHub Secrets</text>
+  <text class="monop" x="756" y="88">GCP_SA_KEY · DB_PASS</text>
+  <text class="sub" x="756" y="110">o job entra no Google Cloud como</text>
+  <text class="sub" x="756" y="126">a service account sa-pipeline (IAM)</text>
+  <text class="sub" x="756" y="148">nenhuma senha no código</text>
+
+  <path class="lig" d="M380,95 L418,95"/>
+  <path class="lig" d="M740,95 L702,95"/>
+
+  <!-- Actions → coluna de jobs -->
+  <path class="exec" d="M560,162 L560,192 L865,192 L865,226"/>
+  <rect x="612" y="183" width="116" height="18" rx="9" fill="#fff" stroke="#b6d4fb"/>
+  <text class="pilltxt" x="670" y="196" style="fill:#0b4f9c">executa os 6 jobs</text>
+
+  <!-- ===================== COLUNA DE JOBS (direita) ===================== -->
+  <rect x="740" y="228" width="250" height="912" rx="12" fill="#f3f8ff" stroke="#b6d4fb" stroke-dasharray="6 4"/>
+  <text class="faixa" x="756" y="252" style="fill:#0b4f9c">JOBS DO WORKFLOW</text>
+  <text class="faixasub" x="756" y="268">needs = espera o anterior</text>
+
+  <!-- extratores (paralelo) -->
   <g>
-    <rect x="290" y="72" width="190" height="52" rx="8" fill="#eaf6ee" stroke="#2f9e5a" stroke-width="1.4"/>
-    <text class="mono" x="306" y="103">extract_api.py</text>
-    <rect x="290" y="182" width="190" height="52" rx="8" fill="#eaf6ee" stroke="#2f9e5a" stroke-width="1.4"/>
-    <text class="mono" x="306" y="213">extract_sql.py</text>
-    <rect x="290" y="292" width="190" height="52" rx="8" fill="#eaf6ee" stroke="#2f9e5a" stroke-width="1.4"/>
-    <text class="mono" x="306" y="323">extract_sheets.py</text>
+    <rect x="756" y="424" width="218" height="26" rx="6" fill="#fff" stroke="#2088ff"/>
+    <rect x="756" y="456" width="218" height="26" rx="6" fill="#fff" stroke="#2088ff"/>
+    <rect x="756" y="488" width="218" height="26" rx="6" fill="#fff" stroke="#2088ff"/>
+    <text class="job" x="768" y="441">extract_api</text>
+    <text class="job" x="768" y="473">extract_sql</text>
+    <text class="job" x="768" y="505">extract_sheets</text>
+    <text class="needs" x="900" y="441">paralelo</text>
+    <text class="needs" x="900" y="473">paralelo</text>
+    <text class="needs" x="900" y="505">paralelo</text>
   </g>
-  <path class="lig" d="M230,98 L288,98"/>
-  <path class="lig" d="M230,208 L288,208"/>
-  <path class="lig" d="M230,318 L288,318"/>
+  <rect x="756" y="832" width="218" height="26" rx="6" fill="#fff" stroke="#2088ff"/>
+  <text class="job" x="768" y="849">bronze</text>
+  <rect x="756" y="947" width="218" height="26" rx="6" fill="#fff" stroke="#2088ff"/>
+  <text class="job" x="768" y="964">silver</text>
+  <rect x="756" y="1057" width="218" height="26" rx="6" fill="#fff" stroke="#2088ff"/>
+  <text class="job" x="768" y="1074">gold</text>
+
+  <path class="lig" d="M865,514 L865,830"/>
+  <rect x="760" y="648" width="210" height="44" rx="6" fill="#fff" stroke="#b6d4fb"/>
+  <text class="needs" x="865" y="666" text-anchor="middle">needs: os 3 extratores</text>
+  <text class="faixasub" x="865" y="682" text-anchor="middle">só começa quando os 3 terminam</text>
+  <path class="lig" d="M865,858 L865,945"/>
+  <text class="needs" x="873" y="906">needs: bronze</text>
+  <path class="lig" d="M865,973 L865,1055"/>
+  <text class="needs" x="873" y="1018">needs: silver</text>
+
+  <!-- jobs → o que executam -->
+  <path class="exec" d="M756,469 L704,469"/>
+  <path class="exec" d="M756,845 L704,845"/>
+  <path class="exec" d="M756,960 L704,960"/>
+  <path class="exec" d="M756,1070 L704,1070"/>
+
+  <!-- ===================== FONTES ===================== -->
+  <rect x="10" y="228" width="710" height="150" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text class="faixa" x="26" y="256">FONTES</text>
+  <text class="faixasub" x="26" y="274">onde o dado</text><text class="faixasub" x="26" y="288">nasce</text>
+
+  <g filter="url(#sombra)">
+    <rect x="130" y="246" width="180" height="114" rx="8" fill="#fff" stroke="#d1d5db"/>
+    <rect x="325" y="246" width="180" height="114" rx="8" fill="#fff" stroke="#d1d5db"/>
+    <rect x="520" y="246" width="180" height="114" rx="8" fill="#fff" stroke="#d1d5db"/>
+  </g>
+  <use href="#i-api" xlink:href="#i-api" x="142" y="258" width="24" height="24"/>
+  <text class="tit" x="174" y="275">API Banco Central</text>
+  <text class="sub" x="142" y="304">cotação do dólar (PTAX)</text>
+  <text class="sub" x="142" y="321">REST · JSON · pública</text>
+
+  <use href="#i-db" xlink:href="#i-db" x="337" y="258" width="24" height="24"/>
+  <text class="tit" x="369" y="275">Cloud SQL</text>
+  <text class="sub" x="337" y="304">PostgreSQL 16 · us-central1</text>
+  <text class="sub" x="337" y="321">clientes e pedidos (US$)</text>
+  <rect x="337" y="333" width="78" height="17" rx="8.5" fill="#e8f0fe"/>
+  <text x="376" y="345" text-anchor="middle" font-size="10" font-weight="600" fill="#1a56c4">Google Cloud</text>
+
+  <use href="#i-sheet" xlink:href="#i-sheet" x="532" y="258" width="24" height="24"/>
+  <text class="tit" x="564" y="275">Google Sheets</text>
+  <text class="sub" x="532" y="304">metas mensais (R$)</text>
+  <text class="sub" x="532" y="321">por categoria</text>
+
+  <!-- ===================== INGESTÃO ===================== -->
+  <rect x="10" y="408" width="710" height="125" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text class="faixa" x="26" y="436">INGESTÃO</text>
+  <text class="faixasub" x="26" y="454">Python 3.12</text>
+
+  <g filter="url(#sombra)">
+    <rect x="130" y="428" width="180" height="84" rx="8" fill="#fff" stroke="#d1d5db"/>
+    <rect x="325" y="428" width="180" height="84" rx="8" fill="#fff" stroke="#d1d5db"/>
+    <rect x="520" y="428" width="180" height="84" rx="8" fill="#fff" stroke="#d1d5db"/>
+  </g>
+  <use href="#i-py" xlink:href="#i-py" x="142" y="440" width="22" height="22"/>
+  <text class="mono" x="172" y="456">extract_api.py</text>
+  <text class="sub" x="142" y="484">requests, 3 tentativas</text>
+  <use href="#i-py" xlink:href="#i-py" x="337" y="440" width="22" height="22"/>
+  <text class="mono" x="367" y="456">extract_sql.py</text>
+  <text class="sub" x="337" y="484">Cloud SQL Connector</text>
+  <text class="sub" x="337" y="500">(IAM, sem IP liberado)</text>
+  <use href="#i-py" xlink:href="#i-py" x="532" y="440" width="22" height="22"/>
+  <text class="mono" x="562" y="456">extract_sheets.py</text>
+  <text class="sub" x="532" y="484">gspread · Sheets API</text>
+
+  <path class="lig" d="M220,360 L220,426"/>
+  <path class="lig" d="M415,360 L415,426"/>
+  <path class="lig" d="M610,360 L610,426"/>
+
+  <!-- ===================== GOOGLE CLOUD (região) ===================== -->
+  <rect x="10" y="563" width="710" height="580" rx="12" fill="#fbfdff" stroke="#4285f4" stroke-width="1.3" stroke-dasharray="7 5"/>
+  <use href="#i-cloud" xlink:href="#i-cloud" x="24" y="572" width="24" height="24"/>
+  <text x="54" y="589" font-size="11.5" font-weight="700" letter-spacing=".08em" fill="#1a56c4">GOOGLE CLOUD</text>
 
   <!-- Data lake -->
-  <g>
-    <rect x="540" y="56" width="230" height="304" rx="8" fill="#e8f2fb" stroke="#2b7bc0" stroke-width="1.4"/>
-    <text class="tit" x="556" y="86">Camada raw</text>
-    <text class="sub" x="556" y="106">dado como veio, em NDJSON</text>
-    <text class="mono" x="556" y="144">raw/</text>
-    <text class="mono" x="572" y="168">api_ptax/</text>
-    <text class="mono" x="572" y="192">sql_clientes/</text>
-    <text class="mono" x="572" y="216">sql_pedidos/</text>
-    <text class="mono" x="572" y="240">sheets_metas/</text>
-    <line x1="556" y1="266" x2="754" y2="266" stroke="#b6d2ec"/>
-    <text class="sub" x="556" y="290">uma pasta por dia de carga:</text>
-    <text class="monosub" x="556" y="312">data_carga=AAAA-MM-DD/</text>
-    <text class="monosub" x="572" y="332">dados.json</text>
+  <text class="faixa" x="26" y="630">DATA LAKE</text>
+  <text class="faixasub" x="26" y="648">Cloud Storage</text>
+  <text class="faixasub" x="26" y="662">região US</text>
+  <g filter="url(#sombra)">
+    <rect x="130" y="612" width="570" height="112" rx="8" fill="#fff" stroke="#d1d5db"/>
   </g>
-  <path class="lig" d="M480,98 L538,98"/>
-  <path class="lig" d="M480,208 L538,208"/>
-  <path class="lig" d="M480,318 L538,318"/>
+  <use href="#i-bucket" xlink:href="#i-bucket" x="144" y="624" width="24" height="24"/>
+  <text class="tit" x="176" y="641">Bucket · camada raw</text>
+  <text class="sub" x="146" y="666">o dado exatamente como veio, em NDJSON, uma pasta por dia de carga</text>
+  <g>
+    <rect x="146" y="680" width="100" height="24" rx="5" fill="#f3f4f6"/>
+    <rect x="254" y="680" width="118" height="24" rx="5" fill="#f3f4f6"/>
+    <rect x="380" y="680" width="110" height="24" rx="5" fill="#f3f4f6"/>
+    <rect x="498" y="680" width="112" height="24" rx="5" fill="#f3f4f6"/>
+    <text class="monop" x="154" y="696" style="fill:#111827">api_ptax/</text>
+    <text class="monop" x="262" y="696" style="fill:#111827">sql_clientes/</text>
+    <text class="monop" x="388" y="696" style="fill:#111827">sql_pedidos/</text>
+    <text class="monop" x="506" y="696" style="fill:#111827">sheets_metas/</text>
+    <text class="monop" x="618" y="696">data_carga=…/</text>
+  </g>
+  <path class="lig" d="M220,512 L220,610"/>
+  <path class="lig" d="M415,512 L415,610"/>
+  <path class="lig" d="M610,512 L610,610"/>
+  <rect x="345" y="543" width="140" height="18" rx="9" fill="#fff" stroke="#d1d5db"/><text class="pilltxt" x="415" y="556">google-cloud-storage</text>
 
   <!-- BigQuery -->
-  <g>
-    <rect x="830" y="56" width="350" height="84" rx="8" fill="#f8ebdd" stroke="#b8732e" stroke-width="1.4"/>
-    <text class="tit" x="846" y="86">Bronze</text>
-    <text class="sub" x="846" y="108">tabelas externas lendo o GCS, sem transformar</text>
-    <text class="sub" x="846" y="126">pasta data_carga vira coluna (partição Hive)</text>
+  <text class="faixa" x="26" y="790">BIGQUERY</text>
+  <text class="faixasub" x="26" y="808">camadas</text><text class="faixasub" x="26" y="822">medalhão</text>
+  <text class="faixasub" x="26" y="836">região US</text>
+  <use href="#i-bq" xlink:href="#i-bq" x="28" y="848" width="28" height="28"/>
 
-    <rect x="830" y="166" width="350" height="84" rx="8" fill="#eef0f3" stroke="#7d8794" stroke-width="1.4"/>
-    <text class="tit" x="846" y="196">Silver</text>
-    <text class="sub" x="846" y="218">tipagem, padronização, deduplicação</text>
-    <text class="sub" x="846" y="236">calendário de câmbio (fim de semana herda)</text>
-
-    <rect x="830" y="276" width="350" height="84" rx="8" fill="#fbf2d2" stroke="#c49b14" stroke-width="1.4"/>
-    <text class="tit" x="846" y="306">Gold</text>
-    <text class="mono" x="846" y="328">vendas_diarias</text>
-    <text class="mono" x="846" y="348">meta_vs_realizado</text>
+  <g filter="url(#sombra)">
+    <rect x="130" y="800" width="570" height="90" rx="8" fill="#fff" stroke="#d1d5db"/>
+    <rect x="130" y="915" width="570" height="90" rx="8" fill="#fff" stroke="#d1d5db"/>
+    <rect x="130" y="1030" width="570" height="85" rx="8" fill="#fff" stroke="#d1d5db"/>
   </g>
-  <path class="lig" d="M770,98 L828,98"/>
-  <path class="lig" d="M1005,140 L1005,164"/>
-  <path class="lig" d="M1005,250 L1005,274"/>
+  <rect x="130" y="800" width="5" height="90" rx="2" fill="#b8732e"/>
+  <rect x="130" y="915" width="5" height="90" rx="2" fill="#8a96a8"/>
+  <rect x="130" y="1030" width="5" height="85" rx="2" fill="#c9a227"/>
 
-  <!-- Orquestração -->
-  <g>
-    <rect x="20" y="404" width="1160" height="96" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.4" stroke-dasharray="6 4"/>
-    <text class="rotulo" x="36" y="430">ORQUESTRAÇÃO · GITHUB ACTIONS</text>
-    <text class="sub" x="36" y="456">6 jobs com dependência: os 3 extratores rodam em paralelo; bronze, silver e gold rodam em sequência depois deles.</text>
-    <text class="sub" x="36" y="478">Disparo manual (Run workflow). Credenciais em GitHub Secrets; a service account tem só as permissões necessárias.</text>
+  <text class="tit" x="148" y="825">Bronze <tspan class="sub" font-weight="400">· dataset bronze</tspan></text>
+  <text class="sub" x="148" y="846">tabelas externas lendo o bucket, sem transformar;</text>
+  <text class="sub" x="148" y="862">a pasta data_carga vira coluna (partição Hive)</text>
+  <text class="mono" x="500" y="829">api_ptax</text>
+  <text class="mono" x="500" y="847">sql_clientes</text>
+  <text class="mono" x="500" y="865">sql_pedidos</text>
+  <text class="mono" x="500" y="883">sheets_metas</text>
+
+  <text class="tit" x="148" y="940">Silver <tspan class="sub" font-weight="400">· dataset silver</tspan></text>
+  <text class="sub" x="148" y="961">tipagem, padronização, deduplicação,</text>
+  <text class="sub" x="148" y="977">calendário de câmbio (fim de semana herda</text>
+  <text class="sub" x="148" y="993">o último dia útil)</text>
+  <text class="mono" x="500" y="944">pedidos</text>
+  <text class="mono" x="500" y="962">clientes</text>
+  <text class="mono" x="500" y="980">cotacao_dolar</text>
+  <text class="mono" x="500" y="998">metas</text>
+
+  <text class="tit" x="148" y="1055">Gold <tspan class="sub" font-weight="400">· dataset gold</tspan></text>
+  <text class="sub" x="148" y="1076">regras de negócio: pedidos pagos,</text>
+  <text class="sub" x="148" y="1092">conversão para R$ pela cotação do dia</text>
+  <text class="mono" x="500" y="1066">vendas_diarias</text>
+  <text class="mono" x="500" y="1086">meta_vs_realizado</text>
+
+  <path class="lig" d="M415,724 L415,798"/>
+  <rect x="355" y="752" width="120" height="18" rx="9" fill="#fff" stroke="#d1d5db"/><text class="pilltxt" x="415" y="765">tabela externa</text>
+  <path class="lig" d="M415,890 L415,913"/>
+  <path class="lig" d="M415,1005 L415,1028"/>
+
+  <!-- ===================== CONSUMO ===================== -->
+  <rect x="10" y="1175" width="980" height="130" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text class="faixa" x="26" y="1203">CONSUMO</text>
+  <g filter="url(#sombra)">
+    <rect x="130" y="1195" width="570" height="92" rx="8" fill="#fff" stroke="#d1d5db"/>
   </g>
-  <path d="M385,382 L385,402 M655,382 L655,402 M1005,382 L1005,402" stroke="#8c959f" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <use href="#i-chart" xlink:href="#i-chart" x="144" y="1207" width="24" height="24"/>
+  <text class="tit" x="176" y="1224">Tabelas gold prontas para análise</text>
+  <text class="sub" x="146" y="1250">meta × realizado em R$ por mês e categoria</text>
+  <text class="sub" x="146" y="1268">consulta SQL no BigQuery ou relatório (Power BI, Looker Studio)</text>
+  <path class="lig" d="M415,1115 L415,1193"/>
 </svg>
